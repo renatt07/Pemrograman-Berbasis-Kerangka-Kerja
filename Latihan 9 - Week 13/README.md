@@ -123,18 +123,20 @@ Buka browser dan akses `http://127.0.0.1:8000/`. Jika port `8000` sedang digunak
 
 ```text
 Latihan 9 - Week 13/
-├── app/                    # Logika utama aplikasi Laravel
-├── bootstrap/              # File inisialisasi dan cache framework
-├── config/                 # File konfigurasi aplikasi
+├── .gitignore
+├── README.md
 ├── Documentation/          # Folder penyimpanan screenshot hasil
 │   └── 01-hello-world.png
-├── public/                 # Entry point aplikasi (index.php)
-├── resources/              # View (Blade) dan aset frontend
-├── routes/
-│   └── web.php             # Definisi route Hello World
-├── storage/                # Log, cache, dan file sementara
-├── .env.example            # Template konfigurasi environment
-├── artisan                 # Command-line interface (CLI) Laravel
-├── composer.json           # Daftar dependensi proyek
-└── README.md               # Dokumentasi proyek
+└── hello-world/
+    ├── app/                    # Logika utama aplikasi Laravel
+    ├── bootstrap/              # File inisialisasi dan cache framework
+    ├── config/                 # File konfigurasi aplikasi
+    ├── public/                 # Entry point aplikasi (index.php)
+    ├── resources/              # View (Blade) dan aset frontend
+    ├── routes/
+    │   └── web.php             # Definisi route Hello World
+    ├── storage/                # Log, cache, dan file sementara
+    ├── .env.example            # Template konfigurasi environment
+    ├── artisan                 # Command-line interface (CLI) Laravel
+    └── composer.json           # Daftar dependensi proyek
 ```
