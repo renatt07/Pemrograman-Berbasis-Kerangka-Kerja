@@ -1,0 +1,140 @@
+# PBKK Pertemuan 13 — Laravel Hello World
+
+| Identitas | Keterangan |
+| --- | --- |
+| **Nama** | Rennard Filbert Tanjaya |
+| **NRP** | 5025241122 |
+| **Mata Kuliah** | Pemrograman Berbasis Kerangka Kerja (PBKK) |
+| **Kelas** | D |
+| **Proyek** | Latihan Pertemuan 13 — Laravel Hello World |
+| **Framework** | Laravel 12.x (PHP 8.2+ & Composer 2.x) |
+
+---
+
+## Ringkasan Proyek
+
+Proyek ini merupakan latihan pengenalan framework **Laravel** pada **Pertemuan 13**. Fokus utama latihan ini adalah melakukan instalasi proyek Laravel menggunakan **Composer**, memahami mekanisme dasar *routing* pada file `routes/web.php`, serta memodifikasi route utama (`/`) agar mengembalikan respons HTML berupa teks **Hello, World!** langsung ke browser tanpa memerlukan *Controller* atau *Blade View*.
+
+---
+
+## Daftar Isi
+
+1. [Alur Request Aplikasi](#1-alur-request-aplikasi)
+2. [Lingkungan Pengembangan](#2-lingkungan-pengembangan)
+3. [Implementasi Route Hello World](#3-implementasi-route-hello-world)
+4. [Langkah Instalasi dan Menjalankan Aplikasi](#4-langkah-instalasi-dan-menjalankan-aplikasi)
+5. [Dokumentasi Tampilan (Screenshot)](#5-dokumentasi-tampilan-screenshot)
+6. [Struktur Folder Proyek](#6-struktur-folder-proyek)
+
+---
+
+## 1. Alur Request Aplikasi
+
+Ketika pengguna mengakses alamat root (`/`), Laravel memproses permintaan `GET` melalui file `routes/web.php` dan langsung mengembalikan string HTML ke browser:
+
+```mermaid
+flowchart LR
+    A[Browser<br/>GET http://127.0.0.1:8000/] --> B[routes/web.php<br/>Route::get]
+    B --> C[Closure Function]
+    C --> D["Respons HTML<br/>&lt;h1&gt;&lt;b&gt;Hello, World!&lt;/b&gt;&lt;/h1&gt;"]
+```
+
+---
+
+## 2. Lingkungan Pengembangan
+
+| Komponen | Spesifikasi / Versi | Perintah Verifikasi |
+| --- | --- | --- |
+| **Sistem Operasi** | Windows 11 | - |
+| **PHP** | PHP 8.2+ | `php -v` |
+| **Package Manager** | Composer 2.x | `composer -V` |
+| **Framework** | Laravel 12.x | `php artisan --version` |
+
+---
+
+## 3. Implementasi Route Hello World
+
+Perubahan dilakukan pada file `routes/web.php` dengan mengganti route bawaan halaman *welcome* Laravel menjadi fungsi *closure* yang mengembalikan tag HTML:
+
+```php
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return '<h1><b>Hello, World!</b></h1>';
+});
+```
+
+### Detail Route
+
+| Method | Endpoint | File | Output |
+| :---: | --- | --- | --- |
+| `GET` | `/` | `routes/web.php` | Menampilkan teks **Hello, World!** dalam format heading (`<h1>`) dan tebal (`<b>`) |
+
+---
+
+## 4. Langkah Instalasi dan Menjalankan Aplikasi
+
+### 4.1 Prasyarat
+
+Pastikan **PHP 8.2+** dan **Composer** sudah terpasang dan terdaftar pada `PATH` sistem.
+
+### 4.2 Membuat Proyek Baru atau Menyiapkan dari Repository
+
+Jika membuat proyek baru dari awal:
+
+```powershell
+composer create-project laravel/laravel hello-world
+cd hello-world
+```
+
+Jika menjalankan hasil *clone* dari repository:
+
+```powershell
+cd hello-world
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+```
+
+### 4.3 Menjalankan Server Lokal
+
+Jalankan server pengembangan bawaan Laravel:
+
+```powershell
+php artisan serve
+```
+
+Buka browser dan akses `http://127.0.0.1:8000/`. Jika port `8000` sedang digunakan, jalankan pada port lain (misalnya `php artisan serve --port=8080`). Tekan `Ctrl + C` di terminal untuk menghentikan server.
+
+> **Catatan:** Karena latihan ini hanya menampilkan teks statis melalui route, konfigurasi database tidak diperlukan.
+
+---
+
+## 5. Dokumentasi Tampilan (Screenshot)
+
+* **Halaman Utama (`http://127.0.0.1:8000/`)**
+  ![Tampilan Hello World](Documentation/01-hello-world.png)
+
+---
+
+## 6. Struktur Folder Proyek
+
+```text
+Latihan 9 - Week 13/
+├── app/                    # Logika utama aplikasi Laravel
+├── bootstrap/              # File inisialisasi dan cache framework
+├── config/                 # File konfigurasi aplikasi
+├── Documentation/          # Folder penyimpanan screenshot hasil
+│   └── 01-hello-world.png
+├── public/                 # Entry point aplikasi (index.php)
+├── resources/              # View (Blade) dan aset frontend
+├── routes/
+│   └── web.php             # Definisi route Hello World
+├── storage/                # Log, cache, dan file sementara
+├── .env.example            # Template konfigurasi environment
+├── artisan                 # Command-line interface (CLI) Laravel
+├── composer.json           # Daftar dependensi proyek
+└── README.md               # Dokumentasi proyek
+```
