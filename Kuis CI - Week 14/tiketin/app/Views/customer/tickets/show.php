@@ -15,16 +15,16 @@
 
         <div class="row justify-content-center">
             <div class="col-lg-9">
-                <div class="tk-ticket-stub">
+                <div class="tk-ticket-stub tk-ticket-has-banner">
                     <div class="ticket-accent-bar"></div>
-                    <div class="p-4" style="background: linear-gradient(135deg, #0B2549, #123B72); color:#fff;">
-                        <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div class="p-4" style="background: var(--tk-ink); color:#FFFFFF;">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
                             <div>
-                                <div class="small text-warning fw-bold text-uppercase mb-1" style="letter-spacing:0.1em;">TIKETIN &bull; OFFICIAL E-TICKET</div>
-                                <h3 class="fw-bold mb-1"><?= esc($ticket['event_name']) ?></h3>
-                                <div class="small text-white-50"><?= esc($ticket['category_name']) ?> &bull; Diselenggarakan oleh <?= esc($ticket['organizer_name']) ?></div>
+                                <div class="font-mono-tk text-warning fw-bold text-uppercase mb-1" style="font-size:0.72rem; letter-spacing:0.12em;">TIKETIN &bull; OFFICIAL E-TICKET</div>
+                                <h3 class="fw-bold text-white mb-1"><?= esc($ticket['event_name']) ?></h3>
+                                <div class="small" style="color: rgba(248, 247, 242, 0.8);"><?= esc($ticket['category_name']) ?> &bull; Diselenggarakan oleh <?= esc($ticket['organizer_name']) ?></div>
                             </div>
-                            <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold">
+                            <span class="badge px-3 py-2 rounded-2 font-mono-tk fw-bold" style="background: #F59E0B; color: #0C1E38;">
                                 <?= esc($ticket['ticket_name_snapshot']) ?>
                             </span>
                         </div>

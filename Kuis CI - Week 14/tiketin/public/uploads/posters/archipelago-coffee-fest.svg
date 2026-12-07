@@ -1,45 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#29170D"/>
-      <stop offset="100%" stop-color="#78350F"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="78%" cy="28%" r="55%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#29170D" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" fill-opacity="0.1"/>
-    </pattern>
-  </defs>
+  <rect width="800" height="450" fill="#23160E"/>
 
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <rect width="800" height="450" fill="url(#glow)"/>
-  <rect width="800" height="450" fill="url(#dots)"/>
+      <rect x="470" y="0" width="330" height="450" fill="#5C3317"/>
+    <path d="M525 450 L525 190 A110 110 0 0 1 745 190 L745 450 Z" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="2.5"/>
+    <path d="M565 450 L565 210 A70 70 0 0 1 705 210 L705 450 Z" fill="#F59E0B" fill-opacity="0.88"/>
+    <circle cx="635" cy="210" r="34" fill="#23160E"/>
 
-      <g fill="none" stroke-width="3" opacity="0.35">
-        <path d="M510 350 L510 175 A110 110 0 0 1 730 175 L730 350" stroke="#FDE68A"/>
-        <path d="M545 350 L545 190 A75 75 0 0 1 695 190 L695 350" stroke="#F59E0B"/>
-        <circle cx="620" cy="175" r="34" fill="#FDE68A" opacity="0.35"/>
-    </g>
+  <!-- Editorial architectural grid hairlines -->
+  <line x1="40" y1="128" x2="430" y2="128" stroke="#FEF3C7" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="40" y1="358" x2="430" y2="358" stroke="#FEF3C7" stroke-opacity="0.16" stroke-width="1"/>
 
-  <!-- Subtle ticket perforation accent on right -->
-  <line x1="762" y1="24" x2="762" y2="426" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6 8"/>
+  <!-- Subtle giant background issue number -->
+  <text x="36" y="114" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" letter-spacing="2.2" fill="#F59E0B">NO. 08 — FESTIVAL &amp; PAMERAN</text>
 
-  <!-- Category Pill -->
-  <rect x="44" y="42" width="265" height="34" rx="17" fill="rgba(255,255,255,0.12)" stroke="#FDE68A" stroke-opacity="0.65" stroke-width="1.2"/>
-  <text x="64" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#FDE68A">FESTIVAL &amp; PAMERAN</text>
+  <!-- Bold Poster Title (middle-left safe zone) -->
+  <text x="40" y="214" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="800" fill="#FEF3C7" letter-spacing="-0.5">ARCHIPELAGO</text>
+  <text x="40" y="264" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="800" fill="#F59E0B" letter-spacing="-0.5">COFFEE FESTIVAL</text>
 
-  <!-- Main Title -->
-  <text x="44" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">ARCHIPELAGO CULINARY</text>
-  <text x="44" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#F59E0B" letter-spacing="0.5">&amp; COFFEE FESTIVAL</text>
+  <!-- Accent bar -->
+  <rect x="40" y="288" width="56" height="5" fill="#F59E0B"/>
 
-  <!-- Accent divider -->
-  <rect x="44" y="308" width="96" height="5" rx="2.5" fill="#FDE68A"/>
-
-  <!-- Subtitle -->
-  <text x="44" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="1.4" fill="rgba(255,255,255,0.85)">BALI • NUSA DUA CONVENTION HALL</text>
-
-  <!-- Brand Mark -->
-  <text x="44" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="2.2" fill="rgba(255,255,255,0.55)">TIKETIN • OFFICIAL E-TICKET</text>
+  <!-- Bottom metadata -->
+  <text x="40" y="334" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#FEF3C7" fill-opacity="0.82">BALI  /  NUSA DUA HALL</text>
+  <text x="40" y="396" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" letter-spacing="2.5" fill="#FEF3C7" fill-opacity="0.45">TIKETIN BOX OFFICE</text>
 </svg>

@@ -47,7 +47,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'role_id'    => $roles['officer'],
-                'name'       => 'Budi Santoso (Gate Officer)',
+                'name'       => 'Willy Marcelius (Gate Officer)',
                 'email'      => 'officer@tiketin.local',
                 'password'   => password_hash('officer1234', PASSWORD_DEFAULT),
                 'phone'      => '081330003001',
@@ -57,7 +57,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'role_id'    => $roles['officer'],
-                'name'       => 'Dina Kartika (Gate Officer)',
+                'name'       => 'Mario Napitupulu (Gate Officer)',
                 'email'      => 'officer2@tiketin.local',
                 'password'   => password_hash('officer1234', PASSWORD_DEFAULT),
                 'phone'      => '081330003002',
@@ -77,8 +77,8 @@ class UserSeeder extends Seeder
             ],
             [
                 'role_id'    => $roles['customer'],
-                'name'       => 'Siti Rahmawati',
-                'email'      => 'customer@tiketin.local',
+                'name'       => 'Nathanael Oliver Amadhika Yuswana',
+                'email'      => 'nathan@tiketin.local',
                 'password'   => password_hash('customer1234', PASSWORD_DEFAULT),
                 'phone'      => '081530004002',
                 'status'     => 'active',

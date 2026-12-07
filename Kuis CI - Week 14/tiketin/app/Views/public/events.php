@@ -1,16 +1,17 @@
 <?= $this->extend('layouts/public') ?>
 <?= $this->section('content') ?>
 
-<section class="py-4" style="background: linear-gradient(135deg, #0B2549, #123B72); color:#fff;">
-    <div class="container py-2">
+<section class="tk-hero-editorial py-4">
+    <div class="container position-relative py-2">
+        <div class="tk-kicker mb-1">// KATALOG BOX OFFICE</div>
         <h2 class="fw-bold mb-1">Jelajahi Semua Acara</h2>
-        <p class="small text-white-50 mb-3">Temukan seminar, konser, kegiatan pendidikan, festival, dan event komunitas sesuai minat Anda.</p>
+        <p class="small mb-3" style="color:rgba(248,247,242,0.72);">Temukan seminar, konser, kegiatan pendidikan, festival, dan event komunitas sesuai minat Anda.</p>
 
         <form action="<?= site_url('events') ?>" method="GET" class="tk-search-bar">
             <div class="row g-2 align-items-center">
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center px-2">
-                        <i class="bi bi-search text-primary me-2"></i>
+                        <i class="bi bi-search text-muted me-2"></i>
                         <input type="text" name="q" class="form-control" placeholder="Cari judul acara, lokasi..." value="<?= esc($filters['q']) ?>">
                     </div>
                 </div>
@@ -42,7 +43,7 @@
                     </select>
                 </div>
                 <div class="col-lg-1 col-md-2">
-                    <button type="submit" class="btn btn-tk-primary w-100" title="Terapkan Filter"><i class="bi bi-funnel-fill"></i></button>
+                    <button type="submit" class="btn btn-tk-accent w-100" title="Terapkan Filter"><i class="bi bi-funnel-fill"></i></button>
                 </div>
             </div>
         </form>
@@ -52,10 +53,10 @@
 <section class="py-5">
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-            <div class="small text-muted">
-                Menampilkan <strong class="text-dark"><?= count($events) ?></strong> acara tersedia
+            <div class="font-mono-tk small text-muted">
+                MENAMPILKAN <strong class="text-dark"><?= count($events) ?></strong> ACARA
                 <?php if ($filters['q'] !== '' || $filters['category'] !== '' || $filters['city'] !== ''): ?>
-                    &bull; <a href="<?= site_url('events') ?>" class="text-decoration-none">Reset Filter</a>
+                    &bull; <a href="<?= site_url('events') ?>" class="text-decoration-none fw-bold">Reset Filter</a>
                 <?php endif; ?>
             </div>
             <div class="d-flex flex-wrap gap-1">
@@ -67,10 +68,10 @@
                 ]);
                 $allUrl = site_url('events' . (! empty($basePillParams) ? '?' . http_build_query($basePillParams) : ''));
                 ?>
-                <a href="<?= $allUrl ?>" class="btn btn-sm rounded-pill <?= $filters['category'] === '' ? 'btn-tk-primary' : 'btn-tk-outline' ?>">Semua</a>
+                <a href="<?= $allUrl ?>" class="btn btn-sm <?= $filters['category'] === '' ? 'btn-tk-primary' : 'btn-tk-outline' ?>">Semua</a>
                 <?php foreach ($categories as $cat): ?>
                     <?php $catUrl = site_url('events?' . http_build_query(array_merge($basePillParams, ['category' => $cat['slug']]))); ?>
-                    <a href="<?= $catUrl ?>" class="btn btn-sm rounded-pill <?= $filters['category'] === $cat['slug'] ? 'btn-tk-primary' : 'btn-tk-outline' ?>">
+                    <a href="<?= $catUrl ?>" class="btn btn-sm <?= $filters['category'] === $cat['slug'] ? 'btn-tk-primary' : 'btn-tk-outline' ?>">
                         <?= esc($cat['category_name']) ?>
                     </a>
                 <?php endforeach; ?>
@@ -96,7 +97,7 @@
                             <div class="tk-event-poster">
                                 <img src="<?= esc(poster_url($ev['poster'])) ?>" alt="<?= esc($ev['event_name']) ?>">
                                 <?php if (! empty($ev['is_featured'])): ?>
-                                    <span class="tk-featured-ribbon"><i class="bi bi-star-fill me-1"></i>Unggulan</span>
+                                    <span class="tk-featured-ribbon"><i class="bi bi-star-fill me-1"></i>UNGGULAN</span>
                                 <?php endif; ?>
                                 <div class="tk-date-chip">
                                     <span class="day"><?= date('d', $ts) ?></span>
@@ -105,25 +106,27 @@
                             </div>
                             <div class="p-3 p-lg-4 d-flex flex-column flex-grow-1">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge-soft badge-soft-info"><?= esc($ev['category_name']) ?></span>
-                                    <span class="small text-muted"><i class="bi bi-geo-alt me-1 text-primary"></i><?= esc($ev['city']) ?></span>
+                                    <span class="badge-soft badge-soft-primary"><?= esc($ev['category_name']) ?></span>
+                                    <span class="font-mono-tk text-muted" style="font-size:0.74rem;"><i class="bi bi-geo-alt me-1"></i><?= esc($ev['city']) ?></span>
                                 </div>
-                                <h6 class="fw-bold mb-2">
+                                <h5 class="fw-bold mb-2" style="font-size:1.05rem; line-height:1.3;">
                                     <a href="<?= site_url('events/' . $ev['slug']) ?>" class="text-dark text-decoration-none stretched-link">
                                         <?= esc($ev['event_name']) ?>
                                     </a>
-                                </h6>
+                                </h5>
                                 <div class="small text-muted mb-3">
                                     <div class="mb-1"><i class="bi bi-calendar3 me-1"></i><?= format_date_id($ev['event_date'], true) ?></div>
                                     <div class="text-truncate"><i class="bi bi-building me-1"></i><?= esc($ev['venue']) ?></div>
                                 </div>
-                                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                <div class="tk-stub-footer d-flex justify-content-between align-items-end">
                                     <div>
-                                        <div class="text-muted" style="font-size:0.72rem;">Mulai dari</div>
-                                        <div class="fw-bold text-primary"><?= $ev['min_price'] !== null ? format_rupiah($ev['min_price']) : 'Segera Hadir' ?></div>
+                                        <div class="font-mono-tk text-muted" style="font-size:0.66rem; letter-spacing:0.06em;">MULAI DARI</div>
+                                        <div class="font-mono-tk fw-bold fs-6" style="color:var(--tk-ink);">
+                                            <?= $ev['min_price'] !== null ? format_rupiah($ev['min_price']) : 'Segera Hadir' ?>
+                                        </div>
                                     </div>
                                     <?php if ($avail > 0): ?>
-                                        <span class="badge-soft badge-soft-success"><?= $avail ?> tiket tersedia</span>
+                                        <span class="badge-soft badge-soft-success"><?= $avail ?> kursi</span>
                                     <?php else: ?>
                                         <span class="badge-soft badge-soft-danger">Sold Out</span>
                                     <?php endif; ?>

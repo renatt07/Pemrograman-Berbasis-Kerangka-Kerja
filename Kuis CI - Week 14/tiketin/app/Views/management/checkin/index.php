@@ -56,7 +56,7 @@
                         <button type="button" id="stopCamBtn" class="btn btn-sm btn-outline-secondary d-none"><i class="bi bi-stop-circle me-1"></i>Matikan</button>
                     </div>
                 </div>
-                <div id="qr-reader" style="width:100%; min-height: 220px;" class="d-flex align-items-center justify-content-center text-white-50 small p-3">
+                <div id="qr-reader" style="width:100%; min-height: 220px; color: rgba(248, 247, 242, 0.85);" class="d-flex align-items-center justify-content-center small p-3">
                     <span><i class="bi bi-camera me-1"></i>Klik "Aktifkan Kamera" untuk memindai QR Code E-Ticket, atau masukkan kode tiket di bawah.</span>
                 </div>
             </div>

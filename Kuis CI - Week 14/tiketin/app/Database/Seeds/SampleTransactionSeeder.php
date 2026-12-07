@@ -13,7 +13,7 @@ class SampleTransactionSeeder extends Seeder
         }
 
         $rennard = $this->db->table('users')->where('email', 'rennard@tiketin.local')->get()->getRowArray();
-        $siti    = $this->db->table('users')->where('email', 'customer@tiketin.local')->get()->getRowArray();
+        $nathan  = $this->db->table('users')->where('email', 'nathan@tiketin.local')->get()->getRowArray();
         $officer = $this->db->table('users')->where('email', 'officer@tiketin.local')->get()->getRowArray();
         $admin   = $this->db->table('users')->where('email', 'admin@tiketin.local')->get()->getRowArray();
 
@@ -50,7 +50,7 @@ class SampleTransactionSeeder extends Seeder
             ],
             [
                 'code'       => 'TKT-20261201-C309',
-                'user'       => $siti,
+                'user'       => $nathan,
                 'event'      => $bySlug['national-informatics-olympiad-career-fair-2026'],
                 'ticketName' => 'Olympiad Participant',
                 'qty'        => 1,
@@ -62,7 +62,7 @@ class SampleTransactionSeeder extends Seeder
             ],
             [
                 'code'       => 'TKT-20261202-D412',
-                'user'       => $siti,
+                'user'       => $nathan,
                 'event'      => $bySlug['surabaya-indie-soundscape-festival'],
                 'ticketName' => 'VIP Lounge',
                 'qty'        => 2,
