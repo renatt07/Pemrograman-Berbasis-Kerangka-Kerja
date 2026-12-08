@@ -13,20 +13,20 @@ $qs = http_build_query($queryArr);
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <h5 class="fw-bold mb-1">Laporan Penjualan, Pembayaran & Kehadiran</h5>
+        <h5 class="fw-bold mb-1">Laporan Penjualan, Pembayaran &amp; Kehadiran</h5>
         <p class="small text-muted mb-0">Filter laporan berdasarkan jenis, periode tanggal, dan acara lalu ekspor ke PDF atau Excel (.xlsx).</p>
     </div>
     <div class="d-flex gap-2">
-        <a href="<?= site_url($portalPrefix . '/reports/pdf?' . $qs) ?>" class="btn btn-danger btn-sm px-3">
-            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Export PDF
+        <a href="<?= site_url($portalPrefix . '/reports/pdf?' . $qs) ?>" class="btn btn-danger btn-sm px-3 py-2 d-inline-flex align-items-center gap-1">
+            <i data-lucide="file-text" class="lucide-sm"></i><span>Export PDF</span>
         </a>
-        <a href="<?= site_url($portalPrefix . '/reports/excel?' . $qs) ?>" class="btn btn-success btn-sm px-3">
-            <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i>Export Excel (.xlsx)
+        <a href="<?= site_url($portalPrefix . '/reports/excel?' . $qs) ?>" class="btn btn-success btn-sm px-3 py-2 d-inline-flex align-items-center gap-1">
+            <i data-lucide="file-spreadsheet" class="lucide-sm"></i><span>Export Excel (.xlsx)</span>
         </a>
     </div>
 </div>
 
-<!-- 7 PRD Report Type Tabs -->
+<!-- Report Type Tabs -->
 <div class="d-flex flex-wrap gap-2 mb-3">
     <?php foreach ($reportTypes as $key => $label): ?>
         <?php
@@ -38,7 +38,7 @@ $qs = http_build_query($queryArr);
         ]));
         ?>
         <a href="<?= site_url($portalPrefix . '/reports?' . $tabQs) ?>"
-           class="btn btn-sm rounded-pill <?= $currentType === $key ? 'btn-tk-primary' : 'btn-tk-outline' ?>">
+           class="btn btn-sm rounded-pill px-3 <?= $currentType === $key ? 'btn-tk-primary' : 'btn-tk-outline' ?>">
             <?= esc($label) ?>
         </a>
     <?php endforeach; ?>
@@ -59,11 +59,11 @@ $qs = http_build_query($queryArr);
         </div>
         <div class="col-md-3">
             <label class="form-label small fw-semibold mb-1">Tanggal Mulai</label>
-            <input type="date" name="start_date" class="form-control form-control-sm" value="<?= esc($filters['start_date']) ?>">
+            <input type="date" name="start_date" class="form-control form-control-sm tabular-nums" value="<?= esc($filters['start_date']) ?>">
         </div>
         <div class="col-md-3">
             <label class="form-label small fw-semibold mb-1">Tanggal Akhir</label>
-            <input type="date" name="end_date" class="form-control form-control-sm" value="<?= esc($filters['end_date']) ?>">
+            <input type="date" name="end_date" class="form-control form-control-sm tabular-nums" value="<?= esc($filters['end_date']) ?>">
         </div>
         <div class="col-md-2 d-flex gap-1">
             <button type="submit" class="btn btn-tk-primary btn-sm flex-grow-1">Terapkan</button>
@@ -76,9 +76,9 @@ $qs = http_build_query($queryArr);
     <div class="row g-3 mb-4">
         <?php foreach ($report['summary'] as $lbl => $val): ?>
             <div class="col-sm-6 col-lg-4">
-                <div class="tk-stat-card py-3">
-                    <div class="text-muted small"><?= esc($lbl) ?></div>
-                    <div class="fs-5 fw-bold text-primary mt-1"><?= esc((string) $val) ?></div>
+                <div class="tk-stat-card">
+                    <div class="tk-kpi-value-currency text-primary"><?= esc((string) $val) ?></div>
+                    <div class="text-muted small mt-1"><?= esc($lbl) ?></div>
                 </div>
             </div>
         <?php endforeach; ?>
@@ -100,9 +100,9 @@ $qs = http_build_query($queryArr);
             <tbody>
                 <?php foreach ($report['rows'] as $i => $row): ?>
                     <tr>
-                        <td class="text-muted small"><?= $i + 1 ?></td>
+                        <td class="text-muted small tabular-nums"><?= $i + 1 ?></td>
                         <?php foreach ($row as $cell): ?>
-                            <td class="small"><?= esc((string) $cell) ?></td>
+                            <td class="small tabular-nums"><?= esc((string) $cell) ?></td>
                         <?php endforeach; ?>
                     </tr>
                 <?php endforeach; ?>

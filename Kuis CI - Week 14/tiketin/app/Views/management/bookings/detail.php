@@ -3,8 +3,10 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-        <a href="<?= site_url($portalPrefix . '/bookings') ?>" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Kembali ke Daftar Pemesanan</a>
-        <h5 class="fw-bold mt-1 mb-0">Detail Booking #<?= esc($booking['booking_code']) ?></h5>
+        <a href="<?= site_url($portalPrefix . '/bookings') ?>" class="small text-decoration-none text-primary fw-medium d-inline-flex align-items-center gap-1">
+            <i data-lucide="arrow-left" class="lucide-sm"></i><span>Kembali ke Daftar Pemesanan</span>
+        </a>
+        <h5 class="fw-bold mt-1 mb-0">Detail Booking <span class="font-mono-tk text-primary">#<?= esc($booking['booking_code']) ?></span></h5>
     </div>
     <div class="d-flex gap-2 align-items-center">
         <span class="badge-soft <?= status_badge_class($booking['status']) ?> fs-6 px-3 py-2"><?= status_label_id($booking['status']) ?></span>
@@ -28,32 +30,34 @@
             <h6 class="fw-bold mb-3">Rincian Item Tiket</h6>
             <div class="mb-3 small">
                 <div class="fw-bold text-dark fs-6"><?= esc($booking['event_name']) ?></div>
-                <div class="text-muted"><?= format_date_id($booking['event_date'], true) ?> &bull; <?= esc($booking['venue']) ?></div>
+                <div class="text-muted tabular-nums"><?= format_date_id($booking['event_date'], true) ?> &bull; <?= esc($booking['venue']) ?></div>
             </div>
-            <table class="table table-sm mb-3">
-                <thead class="table-light">
-                    <tr>
-                        <th>Kategori Tiket (Snapshot)</th>
-                        <th class="text-center">Qty</th>
-                        <th class="text-end">Harga</th>
-                        <th class="text-end">Subtotal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($items as $it): ?>
+            <div class="table-responsive mb-3">
+                <table class="table tk-table table-sm mb-0">
+                    <thead>
                         <tr>
-                            <td><?= esc($it['ticket_name_snapshot']) ?></td>
-                            <td class="text-center"><?= (int) $it['quantity'] ?></td>
-                            <td class="text-end"><?= format_rupiah($it['unit_price']) ?></td>
-                            <td class="text-end fw-semibold"><?= format_rupiah($it['subtotal']) ?></td>
+                            <th>Kategori Tiket (Snapshot)</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Harga</th>
+                            <th class="text-end">Subtotal</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-            <div class="bg-light p-3 rounded-3 small">
-                <div class="d-flex justify-content-between mb-1"><span>Subtotal</span><span><?= format_rupiah($booking['subtotal']) ?></span></div>
-                <div class="d-flex justify-content-between mb-1"><span>Biaya Admin</span><span><?= format_rupiah($booking['admin_fee']) ?></span></div>
-                <div class="d-flex justify-content-between fw-bold text-primary pt-2 border-top"><span>Total Tagihan</span><span><?= format_rupiah($booking['total_amount']) ?></span></div>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($items as $it): ?>
+                            <tr>
+                                <td class="fw-medium"><?= esc($it['ticket_name_snapshot']) ?></td>
+                                <td class="text-end tabular-nums"><?= (int) $it['quantity'] ?></td>
+                                <td class="text-end tabular-nums"><?= format_rupiah($it['unit_price']) ?></td>
+                                <td class="text-end fw-semibold tabular-nums"><?= format_rupiah($it['subtotal']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-3 rounded-3 small border" style="background: var(--tk-surface-subtle);">
+                <div class="d-flex justify-content-between mb-1"><span>Subtotal</span><span class="tabular-nums"><?= format_rupiah($booking['subtotal']) ?></span></div>
+                <div class="d-flex justify-content-between mb-1"><span>Biaya Admin</span><span class="tabular-nums"><?= format_rupiah($booking['admin_fee']) ?></span></div>
+                <div class="d-flex justify-content-between fw-bold text-primary pt-2 border-top"><span>Total Tagihan</span><span class="tk-price"><?= format_rupiah($booking['total_amount']) ?></span></div>
             </div>
         </div>
 
@@ -63,8 +67,8 @@
                 <div class="small text-muted">Belum ada E-Ticket diterbitkan untuk booking ini.</div>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table table-sm mb-0">
-                        <thead class="table-light">
+                    <table class="table tk-table table-sm mb-0">
+                        <thead>
                             <tr>
                                 <th>Kode Tiket</th>
                                 <th>Peserta</th>
@@ -74,7 +78,7 @@
                         <tbody>
                             <?php foreach ($tickets as $t): ?>
                                 <tr>
-                                    <td class="font-monospace fw-semibold small"><?= esc($t['ticket_code']) ?></td>
+                                    <td class="font-mono-tk fw-semibold small text-primary"><?= esc($t['ticket_code']) ?></td>
                                     <td class="small"><?= esc($t['attendee_name']) ?></td>
                                     <td><span class="badge-soft <?= status_badge_class($t['status']) ?>"><?= status_label_id($t['status']) ?></span></td>
                                 </tr>
@@ -92,29 +96,29 @@
             <dl class="row small mb-0">
                 <dt class="col-5 text-muted fw-normal mb-2">Nama</dt><dd class="col-7 fw-semibold mb-2"><?= esc($booking['customer_name']) ?></dd>
                 <dt class="col-5 text-muted fw-normal mb-2">Email</dt><dd class="col-7 mb-2"><?= esc($booking['customer_email']) ?></dd>
-                <dt class="col-5 text-muted fw-normal mb-2">Telepon</dt><dd class="col-7 mb-2"><?= esc($booking['customer_phone'] ?: '-') ?></dd>
-                <dt class="col-5 text-muted fw-normal mb-2">Waktu Booking</dt><dd class="col-7 mb-2"><?= format_datetime_id($booking['booking_date']) ?></dd>
-                <dt class="col-5 text-muted fw-normal mb-0">Batas Bayar</dt><dd class="col-7 mb-0"><?= format_datetime_id($booking['expired_at']) ?></dd>
+                <dt class="col-5 text-muted fw-normal mb-2">Telepon</dt><dd class="col-7 mb-2 tabular-nums"><?= esc($booking['customer_phone'] ?: '-') ?></dd>
+                <dt class="col-5 text-muted fw-normal mb-2">Waktu Booking</dt><dd class="col-7 mb-2 tabular-nums"><?= format_datetime_id($booking['booking_date']) ?></dd>
+                <dt class="col-5 text-muted fw-normal mb-0">Batas Bayar</dt><dd class="col-7 mb-0 tabular-nums"><?= format_datetime_id($booking['expired_at']) ?></dd>
             </dl>
         </div>
 
         <div class="tk-card p-4">
-            <h6 class="fw-bold mb-3">Riwayat & Verifikasi Pembayaran</h6>
+            <h6 class="fw-bold mb-3">Riwayat &amp; Verifikasi Pembayaran</h6>
             <?php if (empty($payments)): ?>
                 <div class="small text-muted">Belum ada percobaan pembayaran.</div>
             <?php else: ?>
                 <div class="d-grid gap-3">
                     <?php foreach ($payments as $p): ?>
-                        <div class="p-3 rounded-3 bg-light border small">
+                        <div class="p-3 rounded-3 border small" style="background: var(--tk-surface-subtle);">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="font-monospace fw-bold"><?= esc($p['payment_reference']) ?></span>
+                                <span class="font-mono-tk fw-bold"><?= esc($p['payment_reference']) ?></span>
                                 <span class="badge-soft <?= status_badge_class($p['payment_status']) ?>"><?= status_label_id($p['payment_status']) ?></span>
                             </div>
-                            <div class="text-muted mb-1"><?= payment_method_label($p['payment_method']) ?> (<?= esc($p['payment_channel']) ?>) &bull; <strong><?= format_rupiah($p['amount']) ?></strong></div>
+                            <div class="text-muted mb-1 tabular-nums"><?= payment_method_label($p['payment_method']) ?> (<?= esc($p['payment_channel']) ?>) &bull; <strong class="text-dark"><?= format_rupiah($p['amount']) ?></strong></div>
                             <?php if (! empty($p['proof_file'])): ?>
                                 <div class="mb-2">
-                                    <a href="<?= base_url('uploads/payments/' . $p['proof_file']) ?>" target="_blank" class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size:0.75rem;">
-                                        <i class="bi bi-paperclip me-1"></i>Lihat Bukti Transfer
+                                    <a href="<?= base_url('uploads/payments/' . $p['proof_file']) ?>" target="_blank" class="btn btn-sm btn-tk-outline py-0 px-2" style="font-size:0.75rem;">
+                                        <i data-lucide="paperclip" class="lucide-sm me-1"></i>Lihat Bukti Transfer
                                     </a>
                                 </div>
                             <?php endif; ?>

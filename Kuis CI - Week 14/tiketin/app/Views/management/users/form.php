@@ -2,7 +2,9 @@
 <?= $this->section('content') ?>
 
 <div class="mb-3">
-    <a href="<?= site_url('admin/users') ?>" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Kembali ke Daftar Pengguna</a>
+    <a href="<?= site_url('admin/users') ?>" class="small text-decoration-none text-primary fw-medium d-inline-flex align-items-center gap-1">
+        <i data-lucide="arrow-left" class="lucide-sm"></i><span>Kembali ke Daftar Pengguna</span>
+    </a>
 </div>
 
 <div class="row justify-content-center">
@@ -54,8 +56,10 @@
                 </div>
 
                 <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-tk-primary px-4">Simpan Pengguna</button>
-                    <a href="<?= site_url('admin/users') ?>" class="btn btn-tk-outline px-4">Batal</a>
+                    <button type="submit" class="btn btn-tk-accent px-4 py-2 d-inline-flex align-items-center gap-1">
+                        <i data-lucide="save" class="lucide-sm"></i><span>Simpan Perubahan</span>
+                    </button>
+                    <a href="<?= site_url('admin/users') ?>" class="btn btn-tk-outline px-4 py-2">Batal</a>
                 </div>
             </form>
         </div>

@@ -3,7 +3,7 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <h5 class="fw-bold mb-1">Daftar E-Ticket Terbit & Peserta</h5>
+        <h5 class="fw-bold mb-1">Daftar E-Ticket Terbit &amp; Peserta</h5>
         <p class="small text-muted mb-0">Pantau seluruh tiket elektronik, kode QR unik, dan status check-in peserta.</p>
     </div>
 </div>
@@ -42,7 +42,7 @@
                 <tr>
                     <th>Kode Tiket</th>
                     <th>Peserta</th>
-                    <th>Acara & Kategori</th>
+                    <th>Acara &amp; Kategori</th>
                     <th>Status</th>
                     <th>Check-in</th>
                     <th class="text-end">Pass</th>
@@ -52,22 +52,26 @@
                 <?php foreach ($tickets as $t): ?>
                     <tr>
                         <td>
-                            <div class="font-monospace fw-bold small text-primary"><?= esc($t['ticket_code']) ?></div>
-                            <div class="font-monospace text-muted" style="font-size:0.72rem;"><?= esc($t['booking_code']) ?></div>
+                            <div class="font-mono-tk fw-bold small text-primary"><?= esc($t['ticket_code']) ?></div>
+                            <div class="font-mono-tk text-muted" style="font-size:0.74rem;"><?= esc($t['booking_code']) ?></div>
                         </td>
                         <td class="small">
                             <div class="fw-semibold"><?= esc($t['attendee_name']) ?></div>
                             <div class="text-muted" style="font-size:0.75rem;"><?= esc($t['attendee_email']) ?></div>
                         </td>
                         <td class="small">
-                            <div class="fw-medium"><?= esc($t['event_name']) ?></div>
+                            <div class="fw-medium mb-1"><?= esc($t['event_name']) ?></div>
                             <span class="badge-soft badge-soft-primary" style="font-size:0.68rem;"><?= esc($t['ticket_name_snapshot']) ?></span>
                         </td>
                         <td><span class="badge-soft <?= status_badge_class($t['status']) ?>"><?= status_label_id($t['status']) ?></span></td>
-                        <td class="small text-muted"><?= ! empty($t['checked_in_at']) ? format_datetime_id($t['checked_in_at']) : '-' ?></td>
+                        <td class="small text-muted tabular-nums"><?= ! empty($t['checked_in_at']) ? format_datetime_id($t['checked_in_at']) : '-' ?></td>
                         <td class="text-end text-nowrap">
-                            <a href="<?= site_url('customer/tickets/' . $t['ticket_code']) ?>" target="_blank" class="btn btn-sm btn-outline-primary" title="Lihat Pass"><i class="bi bi-qr-code"></i></a>
-                            <a href="<?= site_url('customer/tickets/' . $t['ticket_code'] . '/pdf') ?>" class="btn btn-sm btn-outline-danger" title="Unduh PDF"><i class="bi bi-file-earmark-pdf"></i></a>
+                            <a href="<?= site_url('customer/tickets/' . $t['ticket_code']) ?>" target="_blank" class="btn btn-sm btn-tk-outline" title="Lihat Pass">
+                                <i data-lucide="qr-code" class="lucide-sm"></i>
+                            </a>
+                            <a href="<?= site_url('customer/tickets/' . $t['ticket_code'] . '/pdf') ?>" class="btn btn-sm btn-outline-danger" title="Unduh PDF">
+                                <i data-lucide="file-down" class="lucide-sm"></i>
+                            </a>
                         </td>
                     </tr>
                 <?php endforeach; ?>

@@ -43,8 +43,8 @@
                     <th>Kode Booking</th>
                     <th>Pemesan</th>
                     <th>Acara</th>
-                    <th class="text-center">Tiket</th>
-                    <th>Total</th>
+                    <th class="text-end">Tiket</th>
+                    <th class="text-end">Total</th>
                     <th>Status</th>
                     <th class="text-end">Aksi</th>
                 </tr>
@@ -53,16 +53,16 @@
                 <?php foreach ($bookings as $b): ?>
                     <tr>
                         <td>
-                            <div class="font-monospace fw-bold small text-primary"><?= esc($b['booking_code']) ?></div>
-                            <div class="text-muted" style="font-size:0.74rem;"><?= format_datetime_id($b['booking_date']) ?></div>
+                            <div class="font-mono-tk fw-bold small text-primary"><?= esc($b['booking_code']) ?></div>
+                            <div class="text-muted tabular-nums" style="font-size:0.74rem;"><?= format_datetime_id($b['booking_date']) ?></div>
                         </td>
                         <td class="small">
                             <div class="fw-semibold"><?= esc($b['customer_name']) ?></div>
-                            <div class="text-muted" style="font-size:0.74rem;"><?= esc($b['customer_email']) ?></div>
+                            <div class="text-muted" style="font-size:0.75rem;"><?= esc($b['customer_email']) ?></div>
                         </td>
                         <td class="small"><?= esc($b['event_name']) ?></td>
-                        <td class="text-center fw-semibold small"><?= (int) $b['total_tickets'] ?></td>
-                        <td class="fw-bold small text-nowrap"><?= format_rupiah($b['total_amount']) ?></td>
+                        <td class="text-end fw-semibold small tabular-nums"><?= (int) $b['total_tickets'] ?></td>
+                        <td class="text-end fw-bold small text-nowrap tabular-nums"><?= format_rupiah($b['total_amount']) ?></td>
                         <td><span class="badge-soft <?= status_badge_class($b['status']) ?>"><?= status_label_id($b['status']) ?></span></td>
                         <td class="text-end">
                             <a href="<?= site_url($portalPrefix . '/bookings/' . $b['booking_code']) ?>" class="btn btn-sm btn-tk-outline">Detail</a>

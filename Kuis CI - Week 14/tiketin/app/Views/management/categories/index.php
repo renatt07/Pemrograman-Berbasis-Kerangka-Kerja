@@ -13,14 +13,14 @@
                     <input type="text" name="category_name" class="form-control form-control-sm" placeholder="Contoh: Olahraga & Turnamen" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Ikon Bootstrap Icons</label>
+                    <label class="form-label small fw-semibold">Ikon</label>
                     <input type="text" name="icon" class="form-control form-control-sm" value="bi-calendar-event" placeholder="bi-music-note-beamed">
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Deskripsi</label>
                     <textarea name="description" class="form-control form-control-sm" rows="3" placeholder="Penjelasan singkat kategori..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-tk-primary btn-sm w-100">Simpan Kategori</button>
+                <button type="submit" class="btn btn-tk-accent btn-sm w-100 py-2">Simpan Kategori</button>
             </form>
         </div>
     </div>
@@ -34,31 +34,38 @@
                         <tr>
                             <th>Kategori</th>
                             <th>Deskripsi</th>
-                            <th class="text-center">Acara</th>
+                            <th class="text-end">Acara</th>
                             <th class="text-end">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($categories as $cat): ?>
+                            <?php
+                            $themeKey   = category_theme_key($cat['slug'] ?? $cat['category_name']);
+                            $lucideIcon = category_lucide_icon($cat['icon'] ?: $cat['slug']);
+                            $badgeClass = category_badge_class($cat['slug'] ?? $cat['category_name']);
+                            ?>
                             <tr>
                                 <td>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="tk-cat-icon" style="width:36px;height:36px;font-size:1rem;"><i class="bi <?= esc($cat['icon']) ?>"></i></span>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="tk-cat-icon tk-cat-icon-<?= esc($themeKey) ?>" style="width:38px;height:38px;border-radius:10px;">
+                                            <i data-lucide="<?= esc($lucideIcon) ?>" class="lucide-md"></i>
+                                        </span>
                                         <div>
-                                            <div class="fw-semibold small"><?= esc($cat['category_name']) ?></div>
-                                            <div class="text-muted font-monospace" style="font-size:0.72rem;"><?= esc($cat['slug']) ?></div>
+                                            <div class="mb-1"><span class="badge-soft <?= $badgeClass ?>"><?= esc($cat['category_name']) ?></span></div>
+                                            <div class="text-muted font-mono-tk" style="font-size:0.72rem;"><?= esc($cat['slug']) ?></div>
                                         </div>
                                     </div>
                                 </td>
                                 <td class="small text-muted"><?= esc($cat['description']) ?></td>
-                                <td class="text-center"><span class="badge-soft badge-soft-info"><?= (int) $cat['total_events'] ?></span></td>
+                                <td class="text-end tabular-nums"><span class="badge-soft badge-soft-primary"><?= (int) $cat['total_events'] ?></span></td>
                                 <td class="text-end text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editCat<?= (int) $cat['id'] ?>">
-                                        <i class="bi bi-pencil"></i>
+                                    <button type="button" class="btn btn-sm btn-tk-outline" data-bs-toggle="modal" data-bs-target="#editCat<?= (int) $cat['id'] ?>" title="Edit">
+                                        <i data-lucide="pencil" class="lucide-sm"></i>
                                     </button>
                                     <form action="<?= site_url('admin/categories/' . $cat['id'] . '/delete') ?>" method="POST" class="d-inline" onsubmit="return confirm('Hapus kategori ini?');">
                                         <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus"><i data-lucide="trash-2" class="lucide-sm"></i></button>
                                     </form>
                                 </td>
                             </tr>
@@ -86,7 +93,7 @@
                         <input type="text" name="category_name" class="form-control" value="<?= esc($cat['category_name']) ?>" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Ikon Bootstrap</label>
+                        <label class="form-label small fw-semibold">Ikon</label>
                         <input type="text" name="icon" class="form-control" value="<?= esc($cat['icon']) ?>">
                     </div>
                     <div class="mb-0">
@@ -95,8 +102,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-tk-primary btn-sm">Simpan Perubahan</button>
+                    <button type="button" class="btn btn-tk-outline btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-tk-accent btn-sm">Simpan Perubahan</button>
                 </div>
             </form>
         </div>

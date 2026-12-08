@@ -91,6 +91,111 @@ if (! function_exists('status_badge_class')) {
     }
 }
 
+if (! function_exists('category_theme_key')) {
+    function category_theme_key(?string $slugOrName): string
+    {
+        $val = strtolower(trim((string) $slugOrName));
+
+        if (str_contains($val, 'seminar') || str_contains($val, 'workshop')) {
+            return 'seminar';
+        }
+        if (str_contains($val, 'konser') || str_contains($val, 'pertunjukan')) {
+            return 'konser';
+        }
+        if (str_contains($val, 'pendidikan') || str_contains($val, 'edukasi')) {
+            return 'pendidikan';
+        }
+        if (str_contains($val, 'festival') || str_contains($val, 'pameran')) {
+            return 'festival';
+        }
+        if (str_contains($val, 'komunitas')) {
+            return 'komunitas';
+        }
+
+        return 'default';
+    }
+}
+
+if (! function_exists('category_badge_class')) {
+    function category_badge_class(?string $slugOrName): string
+    {
+        return match (category_theme_key($slugOrName)) {
+            'seminar'    => 'badge-cat-seminar',
+            'konser'     => 'badge-cat-konser',
+            'pendidikan' => 'badge-cat-pendidikan',
+            'festival'   => 'badge-cat-festival',
+            'komunitas'  => 'badge-cat-komunitas',
+            default      => 'badge-soft-primary',
+        };
+    }
+}
+
+if (! function_exists('category_chart_color')) {
+    function category_chart_color(?string $slugOrName): string
+    {
+        return match (category_theme_key($slugOrName)) {
+            'seminar'    => '#7C3AED',
+            'konser'     => '#E11D48',
+            'pendidikan' => '#0D9488',
+            'festival'   => '#D97706',
+            'komunitas'  => '#059669',
+            default      => '#25388C',
+        };
+    }
+}
+
+if (! function_exists('category_lucide_icon')) {
+    function category_lucide_icon(?string $iconOrSlug): string
+    {
+        $val = strtolower(trim((string) $iconOrSlug));
+
+        return match (true) {
+            str_contains($val, 'easel'), str_contains($val, 'seminar'), str_contains($val, 'workshop')       => 'presentation',
+            str_contains($val, 'music'), str_contains($val, 'konser'), str_contains($val, 'pertunjukan')     => 'music',
+            str_contains($val, 'mortarboard'), str_contains($val, 'pendidikan')                              => 'graduation-cap',
+            str_contains($val, 'stars'), str_contains($val, 'festival'), str_contains($val, 'pameran')       => 'sparkles',
+            str_contains($val, 'people'), str_contains($val, 'komunitas')                                    => 'users',
+            default                                                                                           => 'calendar-days',
+        };
+    }
+}
+
+if (! function_exists('quota_badge_class')) {
+    function quota_badge_class(int $available, int $lowThreshold = 15): string
+    {
+        if ($available <= 0) {
+            return 'badge-soft-danger';
+        }
+        if ($available <= $lowThreshold) {
+            return 'badge-soft-warning';
+        }
+
+        return 'badge-soft-success';
+    }
+}
+
+if (! function_exists('quota_badge_label')) {
+    function quota_badge_label(int $available): string
+    {
+        if ($available <= 0) {
+            return 'Habis';
+        }
+
+        return 'Sisa ' . number_format($available, 0, ',', '.') . ' tiket';
+    }
+}
+
+if (! function_exists('ticket_stamp_meta')) {
+    function ticket_stamp_meta(?string $status): array
+    {
+        return match (strtolower((string) $status)) {
+            'valid' => ['label' => 'ACTIVE', 'class' => 'tk-stamp-active'],
+            'used'  => ['label' => 'USED', 'class' => 'tk-stamp-used'],
+            default => ['label' => 'VOID', 'class' => 'tk-stamp-invalid'],
+        };
+    }
+}
+
 if (! function_exists('status_label_id')) {
     function status_label_id(?string $status): string
     {

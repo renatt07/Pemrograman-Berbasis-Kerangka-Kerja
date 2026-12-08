@@ -430,54 +430,55 @@ Cakupan: rumus stok (`Available = Quota - Reserved - Sold`), rumus kalkulasi har
 * **Riwayat Pemesanan Customer (`/customer/bookings`)**
   ![Riwayat Pemesanan Customer](Documentation/11-customer-bookings.png)
 * **Detail Booking, Countdown 15 Menit, & Payment Gateway Sandbox (`/customer/bookings/{code}`)**
-  <!-- ![Detail Booking & Pembayaran](Documentation/11-booking-payment.png) -->
-  <!-- ![Simulasi Payment Gateway & Status Lunas](Documentation/12-booking-paid.png) -->
+  ![Detail Booking & Pembayaran](Documentation/11-riwayat-booking.png)
+  ![Simulasi Payment Gateway & Status Lunas](Documentation/12-detail-booking.png)
 * **E-Ticket Saya, Pass Lengkap QR Code, & Unduh PDF (`/customer/tickets`, `/customer/tickets/{code}`, `.../pdf`)**
-  <!-- ![Daftar E-Ticket Saya](Documentation/13-my-tickets.png) -->
-  <!-- ![Detail Pass E-Ticket & QR Code](Documentation/14-eticket-detail.png) -->
-  <!-- ![Hasil Unduh E-Ticket PDF](Documentation/15-eticket-pdf.png) -->
+  ![Daftar E-Ticket Saya](Documentation/13-tiket-saya.png)
+  ![Detail Pass E-Ticket & QR Code](Documentation/14-eticket-detail.png) 
+  ![Hasil Unduh E-Ticket PDF](Documentation/15-eticket-pdf.png) 
 * **Profil Customer, Ubah Password, & Riwayat Aktivitas (`/customer/profile`)**
-  <!-- ![Profil Customer](Documentation/16-customer-profile.png) -->
+  ![Profil Customer](Documentation/16-customer-profile.png) 
 
 ### 9.3 Super Admin Portal
 
 * **Dashboard Super Admin & Grafik Penjualan Chart.js (`/admin/dashboard`)**
-  <!-- ![Dashboard Super Admin](Documentation/17-admin-dashboard.png) -->
+  ![Dashboard Super Admin](Documentation/17-admin-dashboard.png) 
 * **Manajemen Pengguna & RBAC (`/admin/users`, `/admin/users/create`)**
-  <!-- ![Manajemen Pengguna](Documentation/18-admin-users.png) -->
+  ![Manajemen Pengguna](Documentation/18-admin-users.png) 
 * **Manajemen Kategori Acara (`/admin/categories`)**
-  <!-- ![Manajemen Kategori Acara](Documentation/19-admin-categories.png) -->
+  ![Manajemen Kategori Acara](Documentation/19-admin-categories.png) 
 * **Manajemen Acara, Kategori Tiket, & Penugasan Officer (`/admin/events`, `/admin/events/{id}/tickets`)**
-  <!-- ![Manajemen Acara](Documentation/20-admin-events.png) -->
-  <!-- ![Kategori Tiket & Penugasan Officer](Documentation/21-admin-event-tickets.png) -->
+  ![Manajemen Acara](Documentation/20-admin-events.png)
+  ![Kategori Tiket & Penugasan Officer](Documentation/21-admin-event-tickets.png) 
 * **Manajemen Pemesanan, Detail Booking, & Refund (`/admin/bookings`, `/admin/bookings/{code}`)**
-  <!-- ![Manajemen Pemesanan](Documentation/22-admin-bookings.png) -->
-  <!-- ![Detail Pemesanan Admin](Documentation/23-admin-booking-detail.png) -->
+  ![Manajemen Pemesanan](Documentation/22-admin-bookings.png) 
+  ![Detail Pemesanan Admin](Documentation/23-admin-booking-detail.png) 
 * **Data & Verifikasi Pembayaran (`/admin/payments`)**
-  <!-- ![Verifikasi Pembayaran](Documentation/24-admin-payments.png) -->
+  ![Verifikasi Pembayaran](Documentation/24-admin-payments.png) 
 * **Daftar E-Ticket Terbit (`/admin/tickets`)**
-  <!-- ![Daftar E-Ticket Terbit](Documentation/25-admin-etickets.png) -->
-* **Laporan Penjualan & Kehadiran — Export PDF & Excel (`/admin/reports`, `.../pdf`, `.../excel`)**
-  <!-- ![Laporan & Analitik](Documentation/26-admin-reports.png) -->
-  <!-- ![Hasil Export Laporan PDF](Documentation/27-report-pdf.png) -->
-  <!-- ![Hasil Export Laporan Excel](Documentation/28-report-excel.png) -->
+  ![Daftar E-Ticket Terbit](Documentation/25-admin-etickets.png)
+  **Validasi QR & Check-in**
+  ![Daftar E-Ticket Terbit](Documentation/35-admin-qr.png)
+* **oran Penjualan & Kehadiran — Export PDF & Excel (`/admin/reports`, `.../pdf`, `.../excel`)**
+  ![Laporan & Analitik](Documentation/26-admin-reports.png) 
+  ![Hasil Export Laporan PDF](Documentation/27-report-pdf.png) 
+  ![Hasil Export Laporan Excel](Documentation/28-report-excel.png) 
 * **Pengaturan & Audit Activity Logs (`/admin/settings`)**
-  <!-- ![Pengaturan & Audit Log](Documentation/29-admin-settings.png) -->
+  ![Pengaturan & Audit Log](Documentation/29-admin-settings.png) 
 
 ### 9.4 Event Organizer Portal
 
 * **Dashboard Event Organizer (`/organizer/dashboard`)**
-  <!-- ![Dashboard Event Organizer](Documentation/30-organizer-dashboard.png) -->
+  ![Dashboard Event Organizer](Documentation/30-organizer-dashboard.png)
 * **Kelola Acara & Transaksi Milik Organizer (`/organizer/events`, `/organizer/bookings`)**
-  <!-- ![Kelola Acara Organizer](Documentation/31-organizer-events.png) -->
+  ![Kelola Acara Organizer](Documentation/31-organizer-events.png) 
 
 ### 9.5 Ticket Officer Portal (QR Check-in)
 
 * **Dashboard Ticket Officer (`/officer/dashboard`)**
-  <!-- ![Dashboard Ticket Officer](Documentation/32-officer-dashboard.png) -->
+  ![Dashboard Ticket Officer](Documentation/32-officer-dashboard.png) 
 * **Pemindai QR Code, Validasi Tiket Valid, & Penolakan Tiket Duplikat (`/officer/checkin`)**
-  <!-- ![QR Scanner Check-in Valid](Documentation/33-officer-checkin-valid.png) -->
-  <!-- ![QR Scanner Penolakan Duplikat](Documentation/34-officer-checkin-duplicate.png) -->
+  ![QR Scanner Check-in Valid](Documentation/33-officer-checkin-valid.png) 
 
 ---
 

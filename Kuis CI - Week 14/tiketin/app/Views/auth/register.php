@@ -7,8 +7,8 @@
             <div class="col-md-8 col-lg-6">
                 <div class="tk-card p-4 p-md-5">
                     <div class="text-center mb-4">
-                        <span class="tk-brand-mark mx-auto mb-3"><i class="bi bi-person-plus-fill"></i></span>
-                        <h3 class="fw-bold mb-1">Buat Akun TIKETIN</h3>
+                        <span class="tk-brand-mark mx-auto mb-3"><i data-lucide="user-plus"></i></span>
+                        <h3 class="fw-bold mb-1">Buat Akun Tiketin</h3>
                         <p class="text-muted small mb-0">Daftar gratis untuk memesan tiket seminar, konser, festival, hingga event komunitas.</p>
                     </div>
 
@@ -39,13 +39,13 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-tk-primary w-100 py-2">
-                            <i class="bi bi-check2-circle me-1"></i>Daftar Akun Sekarang
+                        <button type="submit" class="btn btn-tk-primary w-100 py-2 d-inline-flex align-items-center justify-content-center gap-2">
+                            <i data-lucide="check-circle-2" class="lucide-sm"></i><span>Daftar Akun Sekarang</span>
                         </button>
                     </form>
 
                     <div class="text-center small text-muted mt-4">
-                        Sudah punya akun? <a href="<?= site_url('login') ?>" class="fw-semibold text-decoration-none">Masuk di sini</a>
+                        Sudah punya akun? <a href="<?= site_url('login') ?>" class="fw-semibold text-decoration-none text-primary">Masuk di sini</a>
                     </div>
                 </div>
             </div>

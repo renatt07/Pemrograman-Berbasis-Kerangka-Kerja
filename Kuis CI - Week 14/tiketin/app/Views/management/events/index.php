@@ -3,11 +3,11 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <h5 class="fw-bold mb-1">Manajemen Acara & Kuota Tiket</h5>
+        <h5 class="fw-bold mb-1">Manajemen Acara &amp; Kuota Tiket</h5>
         <p class="small text-muted mb-0">Buat acara baru, kelola kategori tiket, status publikasi, dan penugasan Ticket Officer.</p>
     </div>
-    <a href="<?= site_url($portalPrefix . '/events/create') ?>" class="btn btn-tk-primary btn-sm px-3">
-        <i class="bi bi-plus-lg me-1"></i>Tambah Acara Baru
+    <a href="<?= site_url($portalPrefix . '/events/create') ?>" class="btn btn-tk-primary btn-sm px-3 py-2 d-inline-flex align-items-center gap-1">
+        <i data-lucide="plus" class="lucide-sm"></i><span>Tambah Acara Baru</span>
     </a>
 </div>
 
@@ -39,61 +39,65 @@
             <thead>
                 <tr>
                     <th>Acara</th>
-                    <th>Jadwal & Lokasi</th>
-                    <th>Kuota / Terjual</th>
+                    <th>Jadwal &amp; Lokasi</th>
+                    <th class="text-end">Kuota / Terjual</th>
                     <th>Status</th>
                     <th class="text-end">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($events as $ev): ?>
-                    <?php $avail = max(0, (int) $ev['total_quota'] - (int) $ev['total_reserved'] - (int) $ev['total_sold']); ?>
+                    <?php
+                    $avail    = max(0, (int) $ev['total_quota'] - (int) $ev['total_reserved'] - (int) $ev['total_sold']);
+                    $catClass = category_badge_class($ev['category_name']);
+                    ?>
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-3">
-                                <img src="<?= esc(poster_url($ev['poster'])) ?>" alt="" class="rounded-2 object-fit-cover flex-shrink-0" style="width:68px;height:44px;">
+                                <img src="<?= esc(poster_url($ev['poster'])) ?>" alt="" class="rounded-3 object-fit-cover flex-shrink-0" style="width:72px;height:46px;">
                                 <div class="min-w-0">
-                                    <div class="fw-bold small text-dark"><?= esc($ev['event_name']) ?></div>
-                                    <div class="text-muted" style="font-size:0.75rem;">
-                                        <?= esc($ev['category_name']) ?> &bull; <?= esc($ev['organizer_name']) ?>
+                                    <div class="fw-bold small text-dark mb-1"><?= esc($ev['event_name']) ?></div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <span class="badge-soft <?= $catClass ?>" style="font-size:0.68rem;"><?= esc($ev['category_name']) ?></span>
+                                        <span class="text-muted" style="font-size:0.74rem;"><?= esc($ev['organizer_name']) ?></span>
                                     </div>
                                 </div>
                             </div>
                         </td>
                         <td class="small">
-                            <div class="fw-medium"><?= format_date_id($ev['event_date']) ?></div>
+                            <div class="fw-medium tabular-nums"><?= format_date_id($ev['event_date']) ?></div>
                             <div class="text-muted" style="font-size:0.76rem;"><?= esc($ev['venue']) ?>, <?= esc($ev['city']) ?></div>
                         </td>
-                        <td class="small">
-                            <div><strong><?= (int) $ev['total_sold'] ?></strong> terjual / <?= (int) $ev['total_quota'] ?></div>
-                            <div class="text-muted" style="font-size:0.74rem;"><?= (int) $ev['ticket_type_count'] ?> jenis &bull; Sisa <?= $avail ?></div>
+                        <td class="small text-end tabular-nums">
+                            <div><strong><?= number_format((int) $ev['total_sold'], 0, ',', '.') ?></strong> / <?= number_format((int) $ev['total_quota'], 0, ',', '.') ?></div>
+                            <div class="text-muted" style="font-size:0.74rem;"><?= (int) $ev['ticket_type_count'] ?> jenis &bull; Sisa <?= number_format($avail, 0, ',', '.') ?></div>
                         </td>
                         <td>
                             <span class="badge-soft <?= status_badge_class($ev['status']) ?>"><?= status_label_id($ev['status']) ?></span>
                         </td>
                         <td class="text-end text-nowrap">
-                            <a href="<?= site_url($portalPrefix . '/events/' . $ev['id'] . '/tickets') ?>" class="btn btn-sm btn-tk-accent" title="Kelola Tiket & Petugas">
-                                <i class="bi bi-ticket-perforated"></i> Tiket
+                            <a href="<?= site_url($portalPrefix . '/events/' . $ev['id'] . '/tickets') ?>" class="btn btn-sm btn-tk-primary" title="Kelola Tiket & Petugas">
+                                <i data-lucide="ticket" class="lucide-sm"></i> Tiket
                             </a>
-                            <a href="<?= site_url($portalPrefix . '/events/' . $ev['id'] . '/edit') ?>" class="btn btn-sm btn-outline-primary" title="Edit Acara">
-                                <i class="bi bi-pencil"></i>
+                            <a href="<?= site_url($portalPrefix . '/events/' . $ev['id'] . '/edit') ?>" class="btn btn-sm btn-tk-outline" title="Edit Acara">
+                                <i data-lucide="pencil" class="lucide-sm"></i>
                             </a>
                             <form action="<?= site_url($portalPrefix . '/events/' . $ev['id'] . '/status') ?>" method="POST" class="d-inline">
                                 <?= csrf_field() ?>
                                 <?php if ($ev['status'] === 'published'): ?>
                                     <input type="hidden" name="status" value="archived">
-                                    <button type="submit" class="btn btn-sm btn-outline-warning" title="Arsipkan Acara"><i class="bi bi-archive"></i></button>
+                                    <button type="submit" class="btn btn-sm btn-outline-warning" title="Arsipkan Acara"><i data-lucide="archive" class="lucide-sm"></i></button>
                                 <?php else: ?>
                                     <input type="hidden" name="status" value="published">
-                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Publikasikan Acara"><i class="bi bi-send-check"></i></button>
+                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Publikasikan Acara"><i data-lucide="send" class="lucide-sm"></i></button>
                                 <?php endif; ?>
                             </form>
-                            <a href="<?= site_url('events/' . $ev['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary" title="Pratinjau">
-                                <i class="bi bi-box-arrow-up-right"></i>
+                            <a href="<?= site_url('events/' . $ev['slug']) ?>" target="_blank" class="btn btn-sm btn-tk-outline" title="Pratinjau">
+                                <i data-lucide="external-link" class="lucide-sm"></i>
                             </a>
                             <form action="<?= site_url($portalPrefix . '/events/' . $ev['id'] . '/delete') ?>" method="POST" class="d-inline" onsubmit="return confirm('Hapus acara ini secara permanen dari daftar aktif?');">
                                 <?= csrf_field() ?>
-                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus Acara"><i class="bi bi-trash"></i></button>
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus Acara"><i data-lucide="trash-2" class="lucide-sm"></i></button>
                             </form>
                         </td>
                     </tr>

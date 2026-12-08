@@ -2,7 +2,9 @@
 <?= $this->section('content') ?>
 
 <div class="mb-3">
-    <a href="<?= site_url($portalPrefix . '/events') ?>" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Kembali ke Manajemen Acara</a>
+    <a href="<?= site_url($portalPrefix . '/events') ?>" class="small text-decoration-none text-primary fw-medium d-inline-flex align-items-center gap-1">
+        <i data-lucide="arrow-left" class="lucide-sm"></i><span>Kembali ke Manajemen Acara</span>
+    </a>
 </div>
 
 <div class="tk-card p-4">
@@ -11,7 +13,7 @@
 
     <form action="<?= $mode === 'edit' ? site_url($portalPrefix . '/events/' . $event['id'] . '/update') : site_url($portalPrefix . '/events') ?>" method="POST" enctype="multipart/form-data">
         <?= csrf_field() ?>
-        <div class="row g-3">
+        <div class="row g-4">
             <div class="col-lg-8">
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Nama Acara</label>
@@ -46,15 +48,15 @@
                 <div class="row g-3 mb-3">
                     <div class="col-md-4">
                         <label class="form-label small fw-semibold">Tanggal Acara</label>
-                        <input type="date" name="event_date" class="form-control" value="<?= esc(old('event_date', $event['event_date'] ?? date('Y-m-d', strtotime('+14 days')))) ?>" required>
+                        <input type="date" name="event_date" class="form-control tabular-nums" value="<?= esc(old('event_date', $event['event_date'] ?? date('Y-m-d', strtotime('+14 days')))) ?>" required>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label small fw-semibold">Jam Mulai</label>
-                        <input type="time" name="start_time" class="form-control" value="<?= esc(old('start_time', isset($event['start_time']) ? substr($event['start_time'], 0, 5) : '09:00')) ?>" required>
+                        <input type="time" name="start_time" class="form-control tabular-nums" value="<?= esc(old('start_time', isset($event['start_time']) ? substr($event['start_time'], 0, 5) : '09:00')) ?>" required>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label small fw-semibold">Jam Selesai</label>
-                        <input type="time" name="end_time" class="form-control" value="<?= esc(old('end_time', isset($event['end_time']) ? substr($event['end_time'], 0, 5) : '17:00')) ?>" required>
+                        <input type="time" name="end_time" class="form-control tabular-nums" value="<?= esc(old('end_time', isset($event['end_time']) ? substr($event['end_time'], 0, 5) : '17:00')) ?>" required>
                     </div>
                 </div>
 
@@ -81,16 +83,16 @@
             </div>
 
             <div class="col-lg-4">
-                <div class="p-3 rounded-3 bg-light border mb-3">
+                <div class="p-3 rounded-4 border mb-3" style="background: var(--tk-surface-subtle);">
                     <label class="form-label small fw-semibold">Poster Acara</label>
                     <?php if (! empty($event['poster'])): ?>
                         <img src="<?= esc(poster_url($event['poster'])) ?>" alt="Poster" class="w-100 rounded-3 mb-2 object-fit-cover" style="aspect-ratio:16/9;">
                     <?php endif; ?>
                     <input type="file" name="poster" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp">
-                    <div class="text-muted mt-1" style="font-size:0.74rem;">JPG, PNG, atau WEBP maks 2 MB. Nama file diacak otomatis untuk keamanan.</div>
+                    <div class="text-muted mt-1" style="font-size:0.75rem;">JPG, PNG, atau WEBP maks 2 MB. Nama file diacak otomatis untuk keamanan.</div>
                 </div>
 
-                <div class="p-3 rounded-3 bg-light border mb-3">
+                <div class="p-3 rounded-4 border mb-3" style="background: var(--tk-surface-subtle);">
                     <label class="form-label small fw-semibold">Status Publikasi</label>
                     <select name="status" class="form-select mb-3">
                         <option value="published" <?= old('status', $event['status'] ?? 'published') === 'published' ? 'selected' : '' ?>>Dipublikasikan (Tampil Publik)</option>
@@ -106,8 +108,8 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-tk-primary w-100 py-2 mb-2">
-                    <i class="bi bi-check-lg me-1"></i><?= $mode === 'edit' ? 'Simpan Perubahan Acara' : 'Simpan & Atur Kategori Tiket' ?>
+                <button type="submit" class="btn btn-tk-accent w-100 py-2 mb-2 d-inline-flex align-items-center justify-content-center gap-1">
+                    <i data-lucide="save" class="lucide-sm"></i><span><?= $mode === 'edit' ? 'Simpan Perubahan Acara' : 'Simpan & Atur Kategori Tiket' ?></span>
                 </button>
                 <a href="<?= site_url($portalPrefix . '/events') ?>" class="btn btn-tk-outline w-100">Batal</a>
             </div>

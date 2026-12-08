@@ -6,8 +6,11 @@
     <div class="col-lg-6">
         <div class="tk-card p-4 mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0"><i class="bi bi-qr-code-scan text-primary me-2"></i>Pemindai Validasi QR Check-in</h6>
-                <span class="badge-soft badge-soft-info">Atomic Anti-Duplicate</span>
+                <h6 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                    <i data-lucide="scan-line" class="lucide-md text-primary"></i>
+                    <span>Pemindai Validasi QR Check-in</span>
+                </h6>
+                <span class="badge-soft badge-soft-primary">Atomic Anti-Duplicate</span>
             </div>
 
             <form method="GET" class="mb-3">
@@ -25,24 +28,24 @@
                 </select>
             </form>
 
-            <!-- Live Attendance Mini Counter -->
+            <!-- High-Contrast Live Attendance Counter -->
             <div class="row g-2 mb-4 text-center">
                 <div class="col-4">
-                    <div class="p-2 rounded-3 bg-light border">
-                        <div class="text-muted" style="font-size:0.72rem;">Total Terbit</div>
-                        <div class="fw-bold fs-5 text-dark"><?= (int) $eventStats['total'] ?></div>
+                    <div class="p-3 rounded-3 border" style="background: var(--tk-surface-subtle);">
+                        <div class="text-muted small fw-medium">Total Terbit</div>
+                        <div class="fw-bold fs-4 text-dark tabular-nums"><?= (int) $eventStats['total'] ?></div>
                     </div>
                 </div>
                 <div class="col-4">
-                    <div class="p-2 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25">
-                        <div class="text-success" style="font-size:0.72rem;">Sudah Hadir</div>
-                        <div class="fw-bold fs-5 text-success" id="statUsed"><?= (int) $eventStats['used'] ?></div>
+                    <div class="p-3 rounded-3" style="background: var(--tk-success-bg); border: 1px solid rgba(22, 163, 74, 0.25);">
+                        <div class="small fw-semibold" style="color: var(--tk-success);">Sudah Hadir</div>
+                        <div class="fw-bold fs-4 tabular-nums" style="color: var(--tk-success);" id="statUsed"><?= (int) $eventStats['used'] ?></div>
                     </div>
                 </div>
                 <div class="col-4">
-                    <div class="p-2 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25">
-                        <div class="text-primary" style="font-size:0.72rem;">Belum Hadir</div>
-                        <div class="fw-bold fs-5 text-primary" id="statRemaining"><?= (int) $eventStats['remaining'] ?></div>
+                    <div class="p-3 rounded-3" style="background: var(--tk-primary-soft); border: 1px solid rgba(37, 56, 140, 0.2);">
+                        <div class="small fw-semibold text-primary">Belum Hadir</div>
+                        <div class="fw-bold fs-4 text-primary tabular-nums" id="statRemaining"><?= (int) $eventStats['remaining'] ?></div>
                     </div>
                 </div>
             </div>
@@ -52,12 +55,16 @@
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="small fw-semibold">Kamera QR Scanner</span>
                     <div class="d-flex gap-2">
-                        <button type="button" id="startCamBtn" class="btn btn-sm btn-tk-primary"><i class="bi bi-camera-video me-1"></i>Aktifkan Kamera</button>
-                        <button type="button" id="stopCamBtn" class="btn btn-sm btn-outline-secondary d-none"><i class="bi bi-stop-circle me-1"></i>Matikan</button>
+                        <button type="button" id="startCamBtn" class="btn btn-sm btn-tk-primary d-inline-flex align-items-center gap-1">
+                            <i data-lucide="camera" class="lucide-sm"></i><span>Aktifkan Kamera</span>
+                        </button>
+                        <button type="button" id="stopCamBtn" class="btn btn-sm btn-tk-outline d-none d-inline-flex align-items-center gap-1">
+                            <i data-lucide="video-off" class="lucide-sm"></i><span>Matikan</span>
+                        </button>
                     </div>
                 </div>
-                <div id="qr-reader" style="width:100%; min-height: 220px; color: rgba(248, 247, 242, 0.85);" class="d-flex align-items-center justify-content-center small p-3">
-                    <span><i class="bi bi-camera me-1"></i>Klik "Aktifkan Kamera" untuk memindai QR Code E-Ticket, atau masukkan kode tiket di bawah.</span>
+                <div id="qr-reader" style="width:100%; min-height: 220px; color: rgba(255, 255, 255, 0.85);" class="d-flex align-items-center justify-content-center small p-3 text-center">
+                    <span><i data-lucide="camera" class="lucide-md me-1"></i>Klik "Aktifkan Kamera" untuk memindai QR Code E-Ticket, atau masukkan kode tiket di bawah.</span>
                 </div>
             </div>
 
@@ -67,17 +74,20 @@
                 <input type="hidden" name="event_id" id="checkinEventId" value="<?= (int) $selectedEventId ?>">
                 <label class="form-label small fw-semibold">Input Manual Nomor Tiket / QR Token</label>
                 <div class="input-group">
-                    <input type="text" name="qr_code" id="qrCodeInput" class="form-control font-monospace" placeholder="Tempel QR token atau kode ETK-..." required>
+                    <input type="text" name="qr_code" id="qrCodeInput" class="form-control font-mono-tk" placeholder="Tempel QR token atau kode ETK-..." required>
                     <button type="submit" class="btn btn-tk-accent px-4 fw-semibold">Validasi</button>
                 </div>
             </form>
 
             <?php if (! empty($sampleTickets)): ?>
                 <div class="mt-3 pt-3 border-top">
-                    <div class="text-muted mb-2" style="font-size:0.74rem;"><i class="bi bi-lightning-charge text-warning me-1"></i>Quick Test — Klik kode tiket acara ini untuk menguji validasi (valid / duplikat):</div>
+                    <div class="text-muted mb-2 d-flex align-items-center gap-1" style="font-size:0.76rem;">
+                        <i data-lucide="zap" class="lucide-sm" style="color:var(--tk-warning);"></i>
+                        <span>Quick Test — Klik kode tiket acara ini untuk menguji validasi (valid / duplikat):</span>
+                    </div>
                     <div class="d-flex flex-wrap gap-1">
                         <?php foreach ($sampleTickets as $st): ?>
-                            <button type="button" class="btn btn-sm <?= $st['status'] === 'valid' ? 'btn-outline-success' : 'btn-outline-secondary' ?> font-monospace py-0 px-2" style="font-size:0.74rem;"
+                            <button type="button" class="btn btn-sm <?= $st['status'] === 'valid' ? 'btn-outline-success' : 'btn-outline-secondary' ?> font-mono-tk py-1 px-2" style="font-size:0.74rem;"
                                     onclick="document.getElementById('qrCodeInput').value='<?= esc($st['ticket_code']) ?>'">
                                 <?= esc($st['ticket_code']) ?> (<?= esc($st['status']) ?>)
                             </button>
@@ -88,24 +98,34 @@
         </div>
     </div>
 
-    <!-- Right: Instant Validation Result + Check-in Log -->
+    <!-- Right: High-Contrast Validation Feedback Card + Check-in Log -->
     <div class="col-lg-6">
-        <div id="scanResultBox" class="tk-card p-4 mb-4 d-none"></div>
+        <div id="scanResultBox" class="tk-checkin-feedback mb-4 d-none" role="status" aria-live="assertive"></div>
 
         <?php if (session()->getFlashdata('last_scan')): ?>
-            <?php $ls = session()->getFlashdata('last_scan'); ?>
-            <div class="tk-card p-4 mb-4 border-2 <?= ! empty($ls['success']) ? 'border-success bg-success bg-opacity-10' : 'border-danger bg-danger bg-opacity-10' ?>">
-                <div class="d-flex align-items-center gap-3">
-                    <i class="bi <?= ! empty($ls['success']) ? 'bi-check-circle-fill text-success' : 'bi-x-octagon-fill text-danger' ?> display-5"></i>
-                    <div>
-                        <h6 class="fw-bold mb-1 <?= ! empty($ls['success']) ? 'text-success' : 'text-danger' ?>">
-                            <?= ! empty($ls['success']) ? 'VALID — CHECK-IN BERHASIL' : 'VALIDASI DITOLAK' ?>
-                        </h6>
-                        <div class="small text-dark mb-1"><?= esc($ls['message']) ?></div>
+            <?php
+            $ls      = session()->getFlashdata('last_scan');
+            $isValid = ! empty($ls['success']);
+            ?>
+            <div class="tk-checkin-feedback mb-4 <?= $isValid ? 'is-valid' : 'is-invalid' ?>" role="status" aria-live="assertive">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="rounded-4 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:58px;height:58px;background:rgba(255,255,255,0.2);">
+                        <i data-lucide="<?= $isValid ? 'check-circle-2' : 'x-octagon' ?>" class="lucide-xl text-white"></i>
+                    </div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="small fw-semibold text-uppercase opacity-75" style="letter-spacing:0.1em;">
+                            <?= $isValid ? 'Status Validasi: Diterima' : 'Status Validasi: Ditolak' ?>
+                        </div>
+                        <h4 class="fw-bold mb-1">
+                            <?= $isValid ? 'TIKET VALID — SILAKAN MASUK' : 'TIKET DITOLAK / TIDAK VALID' ?>
+                        </h4>
+                        <div class="small opacity-90 mb-2"><?= esc($ls['message']) ?></div>
                         <?php if (! empty($ls['ticket'])): ?>
-                            <div class="small text-muted">
-                                Peserta: <strong><?= esc($ls['ticket']['attendee_name']) ?></strong> &bull;
-                                Tiket: <span class="font-monospace"><?= esc($ls['ticket']['ticket_code']) ?></span> (<?= esc($ls['ticket']['ticket_name_snapshot']) ?>)
+                            <div class="tk-checkin-feedback-meta small mt-2">
+                                <div class="fw-bold"><?= esc($ls['ticket']['attendee_name']) ?></div>
+                                <div class="font-mono-tk mt-1">
+                                    <?= esc($ls['ticket']['ticket_code']) ?> &bull; <?= esc($ls['ticket']['ticket_name_snapshot']) ?>
+                                </div>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -114,7 +134,10 @@
         <?php endif; ?>
 
         <div class="tk-card p-4">
-            <h6 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-2"></i>Riwayat Check-in Acara</h6>
+            <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                <i data-lucide="history" class="lucide-md text-primary"></i>
+                <span>Riwayat Check-in Acara</span>
+            </h6>
             <div class="table-responsive">
                 <table class="table tk-table mb-0" id="checkinHistoryTable">
                     <thead>
@@ -131,10 +154,10 @@
                         <?php else: ?>
                             <?php foreach ($recentCheckIns as $ci): ?>
                                 <tr>
-                                    <td class="small text-nowrap text-muted"><?= format_datetime_id($ci['checkin_time']) ?></td>
+                                    <td class="small text-nowrap text-muted tabular-nums"><?= format_datetime_id($ci['checkin_time']) ?></td>
                                     <td class="small">
                                         <div class="fw-semibold"><?= esc($ci['attendee_name'] ?: '-') ?></div>
-                                        <div class="font-monospace text-muted" style="font-size:0.72rem;"><?= esc($ci['ticket_code'] ?: $ci['notes']) ?></div>
+                                        <div class="font-mono-tk text-muted" style="font-size:0.74rem;"><?= esc($ci['ticket_code'] ?: $ci['notes']) ?></div>
                                     </td>
                                     <td class="small"><?= esc($ci['officer_name']) ?></td>
                                     <td><span class="badge-soft <?= status_badge_class($ci['status']) ?>"><?= status_label_id($ci['status']) ?></span></td>
@@ -170,22 +193,35 @@
     }
 
     function renderResult(data) {
-        resultBox.classList.remove('d-none', 'border-success', 'border-danger', 'bg-success', 'bg-danger', 'bg-opacity-10');
-        resultBox.classList.add('border-2', data.success ? 'border-success' : 'border-danger', data.success ? 'bg-success' : 'bg-danger', 'bg-opacity-10');
+        resultBox.classList.remove('d-none', 'is-valid', 'is-invalid');
+        resultBox.classList.add(data.success ? 'is-valid' : 'is-invalid');
+
         const ticketHtml = data.ticket ? `
-            <div class="small text-muted mt-1">
-                Peserta: <strong>${escapeHtml(data.ticket.attendee_name || '-')}</strong> &bull;
-                Kode: <span class="font-monospace">${escapeHtml(data.ticket.ticket_code || '-')}</span> (${escapeHtml(data.ticket.ticket_name_snapshot || '-')})
+            <div class="tk-checkin-feedback-meta small mt-2">
+                <div class="fw-bold">${escapeHtml(data.ticket.attendee_name || '-')}</div>
+                <div class="font-mono-tk mt-1">
+                    ${escapeHtml(data.ticket.ticket_code || '-')} &bull; ${escapeHtml(data.ticket.ticket_name_snapshot || '-')}
+                </div>
             </div>` : '';
+
         resultBox.innerHTML = `
-            <div class="d-flex align-items-center gap-3">
-                <i class="bi ${data.success ? 'bi-check-circle-fill text-success' : 'bi-x-octagon-fill text-danger'} display-5"></i>
-                <div>
-                    <h6 class="fw-bold mb-1 ${data.success ? 'text-success' : 'text-danger'}">${data.success ? 'VALID — CHECK-IN BERHASIL' : 'VALIDASI DITOLAK'}</h6>
-                    <div class="small text-dark">${escapeHtml(data.message)}</div>
+            <div class="d-flex align-items-start gap-3">
+                <div class="rounded-4 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:58px;height:58px;background:rgba(255,255,255,0.2);">
+                    <i data-lucide="${data.success ? 'check-circle-2' : 'x-octagon'}" class="lucide-xl text-white"></i>
+                </div>
+                <div class="flex-grow-1 min-w-0">
+                    <div class="small fw-semibold text-uppercase opacity-75" style="letter-spacing:0.1em;">
+                        ${data.success ? 'Status Validasi: Diterima' : 'Status Validasi: Ditolak'}
+                    </div>
+                    <h4 class="fw-bold mb-1">${data.success ? 'TIKET VALID — SILAKAN MASUK' : 'TIKET DITOLAK / TIDAK VALID'}</h4>
+                    <div class="small opacity-90">${escapeHtml(data.message)}</div>
                     ${ticketHtml}
                 </div>
             </div>`;
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         if (data.success) {
             const u = document.getElementById('statUsed');
@@ -194,7 +230,7 @@
             if (r) r.textContent = Math.max(0, parseInt(r.textContent || '0', 10) - 1);
 
             if (data.ticket && data.ticket.ticket_code) {
-                document.querySelectorAll('button.font-monospace').forEach(btn => {
+                document.querySelectorAll('button.font-mono-tk').forEach(btn => {
                     if (btn.textContent.includes(data.ticket.ticket_code)) {
                         btn.classList.remove('btn-outline-success');
                         btn.classList.add('btn-outline-secondary');
@@ -204,7 +240,6 @@
             }
         }
 
-        // Prepend live row into history table
         const tbody = document.querySelector('#checkinHistoryTable tbody');
         if (tbody) {
             const emptyRow = tbody.querySelector('td[colspan]');
@@ -213,10 +248,10 @@
             const badgeCls = data.success ? 'badge-soft-success' : 'badge-soft-danger';
             const statusLbl = data.status_label || (data.success ? 'Berhasil Check-in' : 'Ditolak');
             tr.innerHTML = `
-                <td class="small text-nowrap text-muted">${escapeHtml(data.checked_at || 'Baru saja')}</td>
+                <td class="small text-nowrap text-muted tabular-nums">${escapeHtml(data.checked_at || 'Baru saja')}</td>
                 <td class="small">
                     <div class="fw-semibold">${escapeHtml(data.ticket?.attendee_name || '-')}</div>
-                    <div class="font-monospace text-muted" style="font-size:0.72rem;">${escapeHtml(data.ticket?.ticket_code || codeInput.value.trim())}</div>
+                    <div class="font-mono-tk text-muted" style="font-size:0.74rem;">${escapeHtml(data.ticket?.ticket_code || codeInput.value.trim())}</div>
                 </td>
                 <td class="small">${escapeHtml(data.officer_name || 'Anda')}</td>
                 <td><span class="badge-soft ${badgeCls}">${escapeHtml(statusLbl)}</span></td>

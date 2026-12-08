@@ -3,15 +3,18 @@
 
 <section class="tk-hero-editorial py-4">
     <div class="container position-relative py-2">
-        <div class="tk-kicker mb-1">// KATALOG BOX OFFICE</div>
+        <div class="tk-kicker mb-2">
+            <i data-lucide="compass" class="lucide-sm" style="color:#FDBA74;"></i>
+            <span>Katalog Acara Tiketin</span>
+        </div>
         <h2 class="fw-bold mb-1">Jelajahi Semua Acara</h2>
-        <p class="small mb-3" style="color:rgba(248,247,242,0.72);">Temukan seminar, konser, kegiatan pendidikan, festival, dan event komunitas sesuai minat Anda.</p>
+        <p class="small mb-4" style="color:rgba(255,255,255,0.82);">Temukan seminar, konser, kegiatan pendidikan, festival, dan event komunitas sesuai minat Anda.</p>
 
         <form action="<?= site_url('events') ?>" method="GET" class="tk-search-bar">
             <div class="row g-2 align-items-center">
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center px-2">
-                        <i class="bi bi-search text-muted me-2"></i>
+                        <i data-lucide="search" class="lucide-md text-muted me-2"></i>
                         <input type="text" name="q" class="form-control" placeholder="Cari judul acara, lokasi..." value="<?= esc($filters['q']) ?>">
                     </div>
                 </div>
@@ -43,7 +46,9 @@
                     </select>
                 </div>
                 <div class="col-lg-1 col-md-2">
-                    <button type="submit" class="btn btn-tk-accent w-100" title="Terapkan Filter"><i class="bi bi-funnel-fill"></i></button>
+                    <button type="submit" class="btn btn-tk-accent w-100 py-2" title="Terapkan Filter">
+                        <i data-lucide="sliders-horizontal" class="lucide-md"></i>
+                    </button>
                 </div>
             </div>
         </form>
@@ -52,14 +57,14 @@
 
 <section class="py-5">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-            <div class="font-mono-tk small text-muted">
-                MENAMPILKAN <strong class="text-dark"><?= count($events) ?></strong> ACARA
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div class="small text-muted tabular-nums">
+                Menampilkan <strong class="text-dark"><?= count($events) ?></strong> acara
                 <?php if ($filters['q'] !== '' || $filters['category'] !== '' || $filters['city'] !== ''): ?>
-                    &bull; <a href="<?= site_url('events') ?>" class="text-decoration-none fw-bold">Reset Filter</a>
+                    &bull; <a href="<?= site_url('events') ?>" class="text-decoration-none fw-semibold text-primary">Reset Filter</a>
                 <?php endif; ?>
             </div>
-            <div class="d-flex flex-wrap gap-1">
+            <div class="d-flex flex-wrap gap-2">
                 <?php
                 $basePillParams = array_filter([
                     'q'    => $filters['q'] !== '' ? $filters['q'] : null,
@@ -68,10 +73,10 @@
                 ]);
                 $allUrl = site_url('events' . (! empty($basePillParams) ? '?' . http_build_query($basePillParams) : ''));
                 ?>
-                <a href="<?= $allUrl ?>" class="btn btn-sm <?= $filters['category'] === '' ? 'btn-tk-primary' : 'btn-tk-outline' ?>">Semua</a>
+                <a href="<?= $allUrl ?>" class="btn btn-sm rounded-pill px-3 <?= $filters['category'] === '' ? 'btn-tk-primary' : 'btn-tk-outline' ?>">Semua</a>
                 <?php foreach ($categories as $cat): ?>
                     <?php $catUrl = site_url('events?' . http_build_query(array_merge($basePillParams, ['category' => $cat['slug']]))); ?>
-                    <a href="<?= $catUrl ?>" class="btn btn-sm <?= $filters['category'] === $cat['slug'] ? 'btn-tk-primary' : 'btn-tk-outline' ?>">
+                    <a href="<?= $catUrl ?>" class="btn btn-sm rounded-pill px-3 <?= $filters['category'] === $cat['slug'] ? 'btn-tk-primary' : 'btn-tk-outline' ?>">
                         <?= esc($cat['category_name']) ?>
                     </a>
                 <?php endforeach; ?>
@@ -80,56 +85,59 @@
 
         <?php if (empty($events)): ?>
             <div class="tk-card p-5 text-center">
-                <i class="bi bi-calendar-x display-4 text-muted mb-3 d-block"></i>
+                <div class="tk-stat-icon tk-stat-icon-primary mx-auto mb-3" style="width:56px;height:56px;">
+                    <i data-lucide="calendar-x-2" class="lucide-lg"></i>
+                </div>
                 <h5 class="fw-bold">Acara Tidak Ditemukan</h5>
                 <p class="small text-muted mb-3">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
-                <a href="<?= site_url('events') ?>" class="btn btn-tk-primary btn-sm px-4">Tampilkan Semua Acara</a>
+                <a href="<?= site_url('events') ?>" class="btn btn-tk-primary btn-sm px-4 py-2">Tampilkan Semua Acara</a>
             </div>
         <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($events as $ev): ?>
                     <?php
-                    $ts    = strtotime($ev['event_date']);
-                    $avail = (int) ($ev['total_available'] ?? 0);
+                    $avail    = (int) ($ev['total_available'] ?? 0);
+                    $catClass = category_badge_class($ev['category_slug'] ?? $ev['category_name']);
                     ?>
                     <div class="col-md-6 col-lg-4">
                         <div class="tk-event-card">
                             <div class="tk-event-poster">
                                 <img src="<?= esc(poster_url($ev['poster'])) ?>" alt="<?= esc($ev['event_name']) ?>">
+                                <div class="tk-poster-badge-tl">
+                                    <span class="badge-soft <?= $catClass ?>"><?= esc($ev['category_name']) ?></span>
+                                </div>
                                 <?php if (! empty($ev['is_featured'])): ?>
-                                    <span class="tk-featured-ribbon"><i class="bi bi-star-fill me-1"></i>UNGGULAN</span>
+                                    <div class="tk-poster-badge-tr">
+                                        <span class="tk-featured-ribbon"><i data-lucide="star" class="lucide-sm"></i>Unggulan</span>
+                                    </div>
                                 <?php endif; ?>
-                                <div class="tk-date-chip">
-                                    <span class="day"><?= date('d', $ts) ?></span>
-                                    <span class="month"><?= date('M', $ts) ?></span>
-                                </div>
                             </div>
-                            <div class="p-3 p-lg-4 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge-soft badge-soft-primary"><?= esc($ev['category_name']) ?></span>
-                                    <span class="font-mono-tk text-muted" style="font-size:0.74rem;"><i class="bi bi-geo-alt me-1"></i><?= esc($ev['city']) ?></span>
-                                </div>
-                                <h5 class="fw-bold mb-2" style="font-size:1.05rem; line-height:1.3;">
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <h5 class="tk-event-title mb-2">
                                     <a href="<?= site_url('events/' . $ev['slug']) ?>" class="text-dark text-decoration-none stretched-link">
                                         <?= esc($ev['event_name']) ?>
                                     </a>
                                 </h5>
-                                <div class="small text-muted mb-3">
-                                    <div class="mb-1"><i class="bi bi-calendar3 me-1"></i><?= format_date_id($ev['event_date'], true) ?></div>
-                                    <div class="text-truncate"><i class="bi bi-building me-1"></i><?= esc($ev['venue']) ?></div>
+                                <div class="d-grid gap-1 small text-muted mb-3">
+                                    <div class="d-flex align-items-center gap-2 tabular-nums">
+                                        <i data-lucide="calendar" class="lucide-sm text-primary"></i>
+                                        <span><?= format_date_id($ev['event_date'], true) ?></span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 text-truncate">
+                                        <i data-lucide="map-pin" class="lucide-sm text-primary"></i>
+                                        <span class="text-truncate"><?= esc($ev['venue']) ?>, <?= esc($ev['city']) ?></span>
+                                    </div>
                                 </div>
-                                <div class="tk-stub-footer d-flex justify-content-between align-items-end">
+                                <div class="tk-stub-footer d-flex justify-content-between align-items-end gap-2">
                                     <div>
-                                        <div class="font-mono-tk text-muted" style="font-size:0.66rem; letter-spacing:0.06em;">MULAI DARI</div>
-                                        <div class="font-mono-tk fw-bold fs-6" style="color:var(--tk-ink);">
+                                        <div class="text-muted" style="font-size:0.72rem;">Mulai dari</div>
+                                        <div class="fw-bold fs-6 tk-price text-dark">
                                             <?= $ev['min_price'] !== null ? format_rupiah($ev['min_price']) : 'Segera Hadir' ?>
                                         </div>
                                     </div>
-                                    <?php if ($avail > 0): ?>
-                                        <span class="badge-soft badge-soft-success"><?= $avail ?> kursi</span>
-                                    <?php else: ?>
-                                        <span class="badge-soft badge-soft-danger">Sold Out</span>
-                                    <?php endif; ?>
+                                    <span class="badge-soft <?= quota_badge_class($avail) ?> tabular-nums">
+                                        <?= quota_badge_label($avail) ?>
+                                    </span>
                                 </div>
                             </div>
                         </div>
