@@ -399,31 +399,73 @@ Suite pengujian utama di `folk-shop/tests/Feature/FolkShopTest.php` telah terver
 
 ## 9. Dokumentasi Tampilan (Screenshot)
 
-*(Simpan tangkapan layar aplikasi di folder `Documentation/` sesuai nama file di bawah ini untuk melengkapi laporan akhir.)*
+Seluruh tangkapan layar aplikasi di bawah ini diambil langsung dari aplikasi FolkShop (resolusi desktop `1440×900`) dan tersimpan di folder [`../Documentation/`](../Documentation/).
 
 ### 9.1 Storefront & Autentikasi (Publik)
-* **Beranda (Compact Hero Banner, Category Pills, Promo Terbatas, & Rekomendasi) (`/`)**
-  <!-- ![Beranda FolkShop](Documentation/01-home.png) -->
-* **Katalog Produk, Sidebar Filter, & Grid 4 Kolom (`/products`)**
-  <!-- ![Katalog Produk](Documentation/02-catalog.png) -->
-* **Detail Produk (Split 50/50, Varian, & 3 Tab) (`/products/{slug}`)**
-  <!-- ![Detail Produk](Documentation/03-product-detail.png) -->
-* **Halaman Login (Isi Cepat 3 Role) & Registrasi (`/login`, `/register`)**
-  <!-- ![Login FolkShop](Documentation/04-login.png) -->
+
+#### Beranda Storefront (`/`)
+Compact Hero Banner, Category Pills, Promo Terbatas (Flash Sale), dan Rekomendasi Produk Terlaris.
+![Beranda FolkShop](../Documentation/01-home.png)
+
+#### Katalog Produk & Sidebar Filter (`/products`)
+Pencarian produk, filter multi-kriteria (kategori, rentang harga, lokasi toko, rating minimal), sorting, dan grid 4 kolom.
+![Katalog Produk FolkShop](../Documentation/02-catalog.png)
+
+#### Detail Produk (`/products/{slug}`)
+Layout split 50/50 dengan foto produk, pemilih varian & indikator stok real-time, kartu toko, serta tab Deskripsi, Spesifikasi, dan Ulasan Pembeli.
+![Detail Produk FolkShop](../Documentation/03-product-detail.png)
+
+#### Profil Toko Resmi (`/stores/{slug}`)
+Header toko terverifikasi, statistik rating/produk/terjual, dan daftar produk khusus toko tersebut.
+![Profil Toko FolkShop](../Documentation/04-store-profile.png)
+
+#### Halaman Login & Isi Cepat 3 Role (`/login`)
+Autentikasi dengan tombol *Isi Cepat Akun Demo* untuk peran Pembeli, Penjual, dan Admin.
+![Login FolkShop](../Documentation/05-login.png)
+
+---
 
 ### 9.2 Customer Experience
-* **Keranjang Belanja Per Toko & Checkout Multi-Seller (`/cart`, `/checkout`)**
-  <!-- ![Keranjang Belanja](Documentation/05-cart.png) -->
-  <!-- ![Checkout Multi-Seller](Documentation/06-checkout.png) -->
-* **Pembayaran, Riwayat Pesanan (Tab Status), & Cetak Invoice (`/orders`, `/orders/{code}/invoice`)**
-  <!-- ![Riwayat Pesanan](Documentation/07-orders.png) -->
-  <!-- ![Invoice Pesanan](Documentation/08-invoice.png) -->
+
+#### Keranjang Belanja Per Toko (`/cart`)
+Pengelompokan item berdasarkan toko, checkbox pilih toko/item, stepper kuantitas AJAX, dan ringkasan belanja real-time.
+![Keranjang Belanja FolkShop](../Documentation/06-cart.png)
+
+#### Checkout Multi-Seller & Voucher (`/checkout`)
+Pemilihan buku alamat, pengiriman lintas beberapa toko (split order atomik), metode pembayaran, serta validasi voucher promo (`FOLK10` / `HEMAT25K`).
+![Checkout Multi-Seller FolkShop](../Documentation/07-checkout.png)
+
+#### Riwayat Pesanan & Tab Status (`/orders`)
+Pemantauan status transaksi (*Menunggu Pembayaran*, *Diproses*, *Dikirim*, *Selesai*, *Dibatalkan*) beserta aksi pembayaran dan konfirmasi pesanan.
+![Riwayat Pesanan FolkShop](../Documentation/08-orders.png)
+
+#### Cetak Invoice Pesanan (`/orders/{code}/invoice`)
+Halaman invoice terstruktur siap cetak/PDF (`@media print`) dengan rincian toko, alamat pengiriman, item, ongkir, diskon voucher, dan total bayar.
+![Invoice Pesanan FolkShop](../Documentation/09-invoice.png)
+
+---
 
 ### 9.3 Seller Center & Admin Panel
-* **Dashboard Seller Center, Alert Stok Menipis, & Kelola Produk (`/seller/dashboard`, `/seller/products`)**
-  <!-- ![Dashboard Seller](Documentation/09-seller-dashboard.png) -->
-* **Dashboard Admin Panel, Verifikasi Pembayaran, & Laporan GMV (`/admin/dashboard`, `/admin/payments`)**
-  <!-- ![Dashboard Admin](Documentation/10-admin-dashboard.png) -->
+
+#### Dashboard Seller Center (`/seller/dashboard`)
+KPI penjualan toko, grafik pendapatan 7 hari terakhir (Chart.js), notifikasi stok menipis (`≤ 5`), dan pesanan masuk terbaru.
+![Dashboard Seller Center FolkShop](../Documentation/10-seller-dashboard.png)
+
+#### Kelola Produk Seller (`/seller/products`)
+CRUD katalog produk toko lengkap dengan SKU, badge Flash Sale, stok, jumlah terjual, dan status aktif/nonaktif.
+![Kelola Produk Seller FolkShop](../Documentation/11-seller-products.png)
+
+#### Dashboard Admin Panel (`/admin/dashboard`)
+Monitoring GMV platform, grafik pendapatan 14 hari terakhir (Chart.js), antrean verifikasi pembayaran, dan statistik lintas role.
+![Dashboard Admin Panel FolkShop](../Documentation/12-admin-dashboard.png)
+
+#### Verifikasi Pembayaran (`/admin/payments`)
+Antrean bukti pembayaran transfer bank pelanggan dengan aksi Setujui (*Approve*) atau Tolak (*Reject*) beserta catatan verifikasi.
+![Verifikasi Pembayaran FolkShop](../Documentation/13-admin-payments.png)
+
+#### Laporan Penjualan Platform (`/admin/reports`)
+Rekapitulasi transaksi lintas toko dengan filter rentang tanggal, performa per toko, produk terlaris platform, serta ekspor CSV dan cetak PDF.
+![Laporan Penjualan Platform FolkShop](../Documentation/14-admin-reports.png)
 
 ---
 
@@ -431,7 +473,7 @@ Suite pengujian utama di `folk-shop/tests/Feature/FolkShopTest.php` telah terver
 
 ```text
 FinalProject/
-├── Documentation/                               # Folder tangkapan layar dokumentasi aplikasi
+├── Documentation/                               # 14 tangkapan layar dokumentasi aplikasi (01-home.png – 14-admin-reports.png)
 ├── database.sql                                 # Dump MySQL siap impor (phpMyAdmin / CLI)
 ├── README.md                                    # Dokumentasi proyek, ERD, & panduan instalasi
 └── folk-shop/                                   # Aplikasi Web Laravel 12
