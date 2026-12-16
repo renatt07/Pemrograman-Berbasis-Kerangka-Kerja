@@ -399,8 +399,6 @@ Suite pengujian utama di `folk-shop/tests/Feature/FolkShopTest.php` telah terver
 
 ## 9. Dokumentasi Tampilan (Screenshot)
 
-Seluruh tangkapan layar aplikasi di bawah ini diambil langsung dari aplikasi FolkShop (resolusi desktop `1440×900`) dan tersimpan di folder [`Documentation/`](Documentation/).
-
 ### 9.1 Storefront & Autentikasi (Publik)
 
 #### Beranda Storefront (`/`)
