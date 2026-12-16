@@ -1,4 +1,4 @@
-<form id="{{ $formId }}" action="{{ route('catalog.index') }}" method="GET">
+<form id="{{ $formId }}" action="{{ route('catalog.index') }}" method="GET" data-catalog-loading-trigger>
     @if(request('q'))
         <input type="hidden" name="q" value="{{ request('q') }}">
     @endif

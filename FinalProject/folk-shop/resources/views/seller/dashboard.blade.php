@@ -153,8 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 datasets: [{
                     label: 'Pendapatan (Rp)',
                     data: @json($chartRevenues),
-                    backgroundColor: 'rgba(200, 90, 50, 0.85)',
-                    borderRadius: 8,
+                    backgroundColor: '#0F172A',
+                    borderRadius: 6,
                 }]
             },
             options: {
@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 labels: @json(array_keys($statusBreakdown)),
                 datasets: [{
                     data: @json(array_values($statusBreakdown)),
-                    backgroundColor: ['#D99B26', '#2C6E91', '#C85A32', '#2E7D5B', '#C93B3B'],
+                    backgroundColor: ['#D97706', '#0369A1', '#0F172A', '#0D9488', '#DC2626'],
                     borderWidth: 0
                 }]
             },

@@ -7,8 +7,8 @@
     {{-- Checkout Steps Bar --}}
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <div>
-            <h4 class="font-display fw-bold text-ink mb-0"><i class="bi bi-bag-check-fill text-primary me-2"></i>Checkout Pesanan</h4>
-            <small class="text-warm-muted">Periksa alamat pengiriman, pilih kurir per toko, gunakan voucher, dan pilih metode pembayaran</small>
+            <h1 class="fs-h1 mb-1">Checkout Pesanan</h1>
+            <p class="small text-warm-muted mb-0">Periksa alamat pengiriman, pilih kurir per toko, gunakan voucher, dan selesaikan pesanan</p>
         </div>
         <div class="d-flex align-items-center gap-2 small">
             <span class="badge badge-soft-success px-3 py-2">1. Keranjang</span>
@@ -45,15 +45,16 @@
                         <div id="savedAddressSection" class="{{ old('address_mode', 'saved') === 'new' ? 'd-none' : '' }}">
                             <div class="row g-2">
                                 @foreach($addresses as $idx => $addr)
+                                    @php $isAddrChecked = (string) old('shipping_address_id', $addresses->first()->id) === (string) $addr->id; @endphp
                                     <div class="col-md-6">
-                                        <label class="d-block p-3 rounded-3 border h-100 cursor-pointer {{ $addr->is_default ? 'border-primary bg-sand' : 'bg-white' }}" style="cursor:pointer;">
+                                        <label class="d-block p-3 rounded-3 border h-100 js-address-card {{ $isAddrChecked ? 'border-primary bg-sand' : 'bg-white' }}" style="cursor:pointer;">
                                             <div class="d-flex align-items-start gap-2">
                                                 <input
                                                     type="radio"
                                                     name="shipping_address_id"
                                                     value="{{ $addr->id }}"
-                                                    class="form-check-input mt-1"
-                                                    {{ (string) old('shipping_address_id', $addresses->first()->id) === (string) $addr->id ? 'checked' : '' }}
+                                                    class="form-check-input mt-1 js-address-radio"
+                                                    {{ $isAddrChecked ? 'checked' : '' }}
                                                 >
                                                 <div class="small">
                                                     <div class="fw-bold text-ink">
@@ -171,14 +172,15 @@
                             ];
                         @endphp
                         @foreach($paymentMethods as $methodKey => $methodLabel)
+                            @php $isPayChecked = old('payment_method', 'qris') === $methodKey; @endphp
                             <div class="col-md-6">
-                                <label class="d-flex align-items-center gap-3 p-3 rounded-3 border bg-white h-100" style="cursor:pointer;">
+                                <label class="d-flex align-items-center gap-3 p-3 rounded-3 border h-100 js-payment-card {{ $isPayChecked ? 'border-primary bg-sand' : 'bg-white' }}" style="cursor:pointer;">
                                     <input
                                         type="radio"
                                         name="payment_method"
                                         value="{{ $methodKey }}"
-                                        class="form-check-input mt-0"
-                                        {{ old('payment_method', 'qris') === $methodKey ? 'checked' : '' }}
+                                        class="form-check-input mt-0 js-payment-radio"
+                                        {{ $isPayChecked ? 'checked' : '' }}
                                     >
                                     <i class="bi {{ $methodIcons[$methodKey][0] }} fs-4 text-primary"></i>
                                     <div>
@@ -194,8 +196,8 @@
 
             {{-- Right Column: Voucher & Grand Summary --}}
             <div class="col-lg-4">
-                <div class="fs-card p-4 sticky-top" style="top:105px;">
-                    <h6 class="fw-bold text-ink pb-3 border-bottom mb-3">Voucher &amp; Ringkasan</h6>
+                <div class="fs-card p-4 sticky-top" style="top:84px;">
+                    <h2 class="fs-h3 pb-3 border-bottom mb-3">Ringkasan Pesanan</h2>
 
                     {{-- Voucher Input --}}
                     <div class="mb-3">
@@ -218,7 +220,7 @@
                     </div>
 
                     {{-- Cost Breakdown --}}
-                    <div class="border-top pt-3 d-flex flex-column gap-2 small">
+                    <div class="border-top pt-3 d-flex flex-column gap-2 small tabular-nums">
                         <div class="d-flex justify-content-between">
                             <span class="text-warm-muted">Subtotal Produk ({{ $cartItems->sum('quantity') }} barang)</span>
                             <strong class="text-ink" id="coSubtotal">@rupiah($grandSubtotal)</strong>
@@ -233,13 +235,13 @@
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-baseline border-top pt-3 mt-3 mb-4">
-                        <span class="fw-bold text-ink">Total Pembayaran</span>
-                        <span class="fs-4 fw-bold text-primary" id="coGrandTotal">@rupiah($grandSubtotal + $defaultShippingTotal)</span>
+                    <div class="d-flex justify-content-between align-items-baseline border-top pt-3 mt-3 mb-4 tabular-nums">
+                        <span class="fw-semibold text-ink">Total Akhir</span>
+                        <span class="fs-4 fw-bold text-ink" id="coGrandTotal">@rupiah($grandSubtotal + $defaultShippingTotal)</span>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100 py-2 rounded-3">
-                        <i class="bi bi-lock-fill me-1"></i>Buat Pesanan Sekarang
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-lock-fill me-1"></i>Buat Pesanan
                     </button>
                     <div class="text-center small text-warm-muted mt-2">
                         <i class="bi bi-shield-check text-success me-1"></i>Stok dikunci aman saat pesanan dibuat
@@ -321,6 +323,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // Highlight active saved address & payment cards
+    const syncRadioCards = (radioSel, cardSel) => {
+        document.querySelectorAll(radioSel).forEach(r => {
+            const card = r.closest(cardSel);
+            if (!card) return;
+            card.classList.toggle('border-primary', r.checked);
+            card.classList.toggle('bg-sand', r.checked);
+            card.classList.toggle('bg-white', !r.checked);
+        });
+    };
+    document.querySelectorAll('.js-address-radio').forEach(r => r.addEventListener('change', () => syncRadioCards('.js-address-radio', '.js-address-card')));
+    document.querySelectorAll('.js-payment-radio').forEach(r => r.addEventListener('change', () => syncRadioCards('.js-payment-radio', '.js-payment-card')));
+
     document.getElementById('btnApplyVoucher')?.addEventListener('click', applyVoucher);
     document.querySelectorAll('.js-quick-voucher').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -328,6 +343,9 @@ document.addEventListener('DOMContentLoaded', () => {
             applyVoucher();
         });
     });
+    if (voucherInput && voucherInput.value.trim() !== '') {
+        applyVoucher();
+    }
 });
 </script>
 @endpush

@@ -147,12 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 datasets: [{
                     label: 'GMV Harian (Rp)',
                     data: @json($chartRevenues),
-                    borderColor: '#C85A32',
-                    backgroundColor: 'rgba(200, 90, 50, 0.14)',
+                    borderColor: '#0F172A',
+                    backgroundColor: 'rgba(15, 23, 42, 0.08)',
                     fill: true,
-                    tension: 0.35,
-                    borderWidth: 3,
-                    pointRadius: 4,
+                    tension: 0.3,
+                    borderWidth: 2,
+                    pointRadius: 3,
                 }]
             },
             options: {
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 labels: @json($categoryStats->pluck('name')),
                 datasets: [{
                     data: @json($categoryStats->pluck('products_count')),
-                    backgroundColor: ['#C85A32', '#2E7D5B', '#D99B26', '#2C6E91', '#8B5A3C', '#A94522', '#556B49', '#6C5B7B'],
+                    backgroundColor: ['#0F172A', '#0D9488', '#D97706', '#52525B', '#1E293B', '#0369A1', '#A1A1AA', '#DC2626'],
                     borderWidth: 0
                 }]
             },
