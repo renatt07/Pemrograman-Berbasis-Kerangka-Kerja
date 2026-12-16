@@ -17,6 +17,11 @@
 
 ---
 
+## Link Video Demo: 
+`https://youtu.be/zi7lZ-znGsU`
+
+---
+
 ## Ringkasan Proyek
 
 **FolkShop (TOKOKU)** adalah platform e-commerce multi-kategori dan multi-seller berbasis web yang terinspirasi dari Shopee, dibangun menggunakan **Laravel 12** sebagai backend framework dan **MySQL** sebagai database relasional. Aplikasi ini dirancang dengan prinsip **Modern Minimalist E-Commerce** (*Content-First*, *Predictable Hierarchy*, *Low Visual Noise*, dan *Consistent Feedback*) untuk mempermudah pengguna dalam mencari produk kebutuhan harian maupun karya lokal, mengelola keranjang lintas toko, hingga menyelesaikan transaksi secara aman dan terstruktur.
