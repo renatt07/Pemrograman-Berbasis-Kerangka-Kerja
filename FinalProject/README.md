@@ -399,8 +399,6 @@ Suite pengujian utama di `folk-shop/tests/Feature/FolkShopTest.php` telah terver
 
 ## 9. Dokumentasi Tampilan (Screenshot)
 
-*(Simpan tangkapan layar aplikasi di folder `Documentation/` sesuai nama file di bawah ini untuk melengkapi laporan akhir.)*
-
 ### 9.1 Storefront & Autentikasi (Publik)
 * **Beranda (Compact Hero Banner, Category Pills, Promo Terbatas, & Rekomendasi) (`/`)**
   <!-- ![Beranda FolkShop](Documentation/01-home.png) -->
